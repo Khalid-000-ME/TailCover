@@ -68,14 +68,14 @@ All calls are made by the server or the keeper, through [lib/sources/coingecko.c
 
 | Endpoint (under `/onchain/networks/solana`) | What it drives |
 |---|---|
-| `/tokens/{mint}/pools` | The liquidity reading: every page, every pool. Decides baselines, crossings and settlement |
+| `/tokens/{mint}/pools` | The liquidity reading: up to 10 pages of 20 pools. Decides baselines, crossings and settlement |
 | `/tokens/{mint}` | Name, symbol, image and price |
 | `/pools/{pool}/ohlcv/hour` | Hourly volatility, for the price |
 | `/pools/{pool}/ohlcv/minute` | Price history behind the reconstructed demo |
 | `/pools/{pool}/trades` | Net selling, for the price |
 | `/trending_pools`, `/new_pools` | Finding tokens to cover, and to record |
 
-A reading with a missing page, or a sudden drop to zero, is marked invalid and never counts. To check one:
+A reading with a missing page is marked invalid and never counts. A sudden drop to zero counts only if CoinGecko's token endpoint agrees. To check one:
 
 ```bash
 npm run reading -- <mint>
@@ -128,7 +128,7 @@ Tokens don't collapse on cue, so `/demo` replays one against real devnet markets
 - **One keeper.** One operator takes the readings. Hashes are public and settlement waits six hours. Several independent readers come next.
 - **A developer could buy cover, then pull the pool.** Total payout is capped at 5% of baseline liquidity, and buying raises the price.
 - **Liquidity can move.** A move between pools CoinGecko lists isn't a collapse. A move to one it doesn't list would look like one.
-- **Pools can be padded.** Reserves are counted as CoinGecko reports them, so a pool holding a mispriced token can inflate the total.
+- **Pools can be padded.** Reserves are counted as CoinGecko reports them, so a pool holding a mispriced token can inflate the total. Readings stop at 200 pools, so `npm run curate` picks tokens with far fewer.
 - **Any cause counts.** Heavy selling drains a pool too. This covers liquidity, not a developer's behaviour.
 - **The model's weights are set by hand**, not fitted to past collapses.
 - **If CoinGecko is down**, readings are retried. If over half are missing, steps that weren't crossed are refunded.
