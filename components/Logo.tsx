@@ -15,7 +15,7 @@ export function Mark({ className = "h-7 w-7" }: { className?: string }) {
 export function Wordmark() {
   return (
     <span className="flex items-center gap-2.5">
-      <Mark className="h-6 w-6 text-ember" />
+      <Mark className="h-6 w-6 text-brand" />
       <span className="display text-[1.05rem] tracking-tight">Tailcover</span>
     </span>
   );

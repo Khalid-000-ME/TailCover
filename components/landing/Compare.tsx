@@ -18,7 +18,7 @@ export function Compare() {
         <div className="card mt-12 overflow-x-auto rounded-frame p-2 sm:p-4">
           <table className="table-clean min-w-[620px]">
             <thead><tr><th scope="col"><span className="sr-only">What it does</span></th><th scope="col" className="!whitespace-normal text-center">Tools that warn you</th><th scope="col" className="!whitespace-normal text-center">SOL and BTC price cover</th><th scope="col" className="text-center !text-glow">Tailcover</th></tr></thead>
-            <tbody>{ROWS.map(([name, a, b, c]) => <tr key={name}><th scope="row" className="!whitespace-normal border-t border-edge !text-[0.97rem] !text-text">{name}</th><td><Cell yes={a} /></td><td><Cell yes={b} /></td><td className="bg-ember/[0.07]"><Cell yes={c} /></td></tr>)}</tbody>
+            <tbody>{ROWS.map(([name, a, b, c]) => <tr key={name}><th scope="row" className="!whitespace-normal border-t border-edge !text-[0.97rem] !text-text">{name}</th><td><Cell yes={a} /></td><td><Cell yes={b} /></td><td className="bg-brand/[0.07]"><Cell yes={c} /></td></tr>)}</tbody>
           </table>
         </div>
       </Reveal>

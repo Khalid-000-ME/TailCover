@@ -22,7 +22,7 @@ export function Sides() {
         <div role="tablist" aria-label="Who it's for" aria-orientation="vertical" className="flex flex-col border-l border-edge">
           {SIDES.map((x, n) => (
             <button key={x.id} id={`tab-${x.id}`} role="tab" type="button" aria-selected={n === i} aria-controls="side-panel" onClick={() => setI(n)} className={`relative min-h-[52px] px-5 text-left transition-colors ${n === i ? "text-text" : "text-faint hover:text-dim"}`}>
-              {n === i ? <motion.span layoutId="rail" className="absolute -left-px top-2 h-[calc(100%-1rem)] w-[3px] rounded-full bg-ember" /> : null}{x.tab}
+              {n === i ? <motion.span layoutId="rail" className="absolute -left-px top-2 h-[calc(100%-1rem)] w-[3px] rounded-full bg-brand" /> : null}{x.tab}
             </button>
           ))}
         </div>

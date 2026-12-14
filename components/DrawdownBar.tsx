@@ -6,8 +6,8 @@ export function DrawdownBar({ now, deepest }: { now: number; deepest: number }) 
   return (
     <div>
       <div className="relative h-3 rounded-full bg-ink" role="img" aria-label={`Liquidity is ${pct(now)} below baseline; the deepest fall was ${pct(deepest)}`}>
-        <div className="absolute inset-y-0 left-0 rounded-full bg-ember/30" style={{ width: `${deepest * 100}%` }} />
-        <div className="absolute inset-y-0 left-0 rounded-full bg-ember transition-[width] duration-700" style={{ width: `${now * 100}%` }} />
+        <div className="absolute inset-y-0 left-0 rounded-full bg-brand/30" style={{ width: `${deepest * 100}%` }} />
+        <div className="absolute inset-y-0 left-0 rounded-full bg-brand transition-[width] duration-700" style={{ width: `${now * 100}%` }} />
         {STEP_KS.map((k) => <span key={k} className={`absolute -inset-y-1 w-0.5 ${deepest >= k / 100 ? "bg-pay" : "bg-text/35"}`} style={{ left: `${k}%` }} />)}
       </div>
       <div className="num relative mt-2 h-5 text-xs text-faint" aria-hidden="true">

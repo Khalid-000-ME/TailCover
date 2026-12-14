@@ -5,58 +5,57 @@
 /* Every colour in the app comes from here. */
 :root {
   color-scheme: dark;
-  --ink: 8 8 10;
-  --surface: 16 16 19;
-  --raised: 24 23 27;
-  --edge: rgb(255 244 238 / 0.09);
-  --edge-strong: rgb(255 244 238 / 0.2);
-  --text: 245 242 239;
-  --dim: 172 167 172;
-  --faint: 137 132 138;
+  --ink: 7 8 12;
+  --surface: 15 16 21;
+  --raised: 23 25 32;
+  --edge: rgb(226 234 255 / 0.1);
+  --edge-strong: rgb(226 234 255 / 0.22);
+  --text: 241 243 248;
+  --dim: 166 171 184;
+  --faint: 131 137 151;
   /* Liquidity. Also the brand. */
-  --ember: 240 100 58;
-  --glow: 255 180 138;
-  --char: 22 9 4;
+  --brand: 63 107 255;
+  --glow: 180 198 255;
+  --char: 4 9 24;
   /* Money arriving. Used for nothing else. */
-  --pay: 148 232 178;
+  --pay: 201 242 107;
   --warn: 246 200 92;
 }
 
 @layer base {
   html { -webkit-text-size-adjust: 100%; background: rgb(var(--ink)); }
   body { background: rgb(var(--ink)); color: rgb(var(--text)); font-size: 0.97rem; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
-  h1, h2, h3 { line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
+  h1, h2, h3 { line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
   p { text-wrap: pretty; }
-  ::selection { background: rgb(var(--ember)); color: rgb(var(--char)); }
+  ::selection { background: rgb(var(--brand)); color: #fff; }
   :focus-visible { outline: 2px solid rgb(var(--glow)); outline-offset: 3px; border-radius: 6px; }
   input[type="number"]::-webkit-inner-spin-button { appearance: none; }
   input[type="number"] { -moz-appearance: textfield; }
 }
 
 @layer components {
-  /* The expanded cut, for headlines only. */
-  .display { font-stretch: 125%; font-weight: 560; }
-  .hero-type { font-size: clamp(2.35rem, 4.9vw, 4.7rem); }
-  .title-type { font-size: clamp(1.9rem, 3.7vw, 3.3rem); }
+  .display { font-family: var(--font-display), system-ui, sans-serif; font-weight: 500; }
+  .hero-type { font-size: clamp(2.7rem, 5.9vw, 5.6rem); }
+  .title-type { font-size: clamp(2.15rem, 4.3vw, 3.8rem); }
 
   .num { font-family: var(--font-mono), ui-monospace, monospace; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 
-  /* Big figures: the sans, so commas and zeros sit naturally. */
-  .figure { font-family: var(--font-sans), system-ui, sans-serif; font-stretch: 112%; font-weight: 520; font-variant-numeric: tabular-nums; letter-spacing: -0.035em; }
+  /* Big figures: not mono, so commas and zeros sit naturally. */
+  .figure { font-family: var(--font-display), system-ui, sans-serif; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -0.035em; }
 
   .card { border-radius: 20px; border: 1px solid var(--edge); background: linear-gradient(180deg, rgb(var(--raised)), rgb(var(--surface)) 55%); }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 44px; padding: 0.55rem 1.1rem; border-radius: 11px; font-weight: 560; transition: background-color 180ms, border-color 180ms, transform 180ms, opacity 180ms; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 44px; padding: 0.55rem 1.1rem; border-radius: 11px; font-weight: 500; transition: background-color 180ms, border-color 180ms, transform 180ms, opacity 180ms; }
   .btn:active { transform: translateY(1px); }
   .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-  .btn-primary { background: rgb(var(--ember)); color: rgb(var(--char)); }
-  .btn-primary:hover:not(:disabled) { background: rgb(var(--glow)); }
+  .btn-primary { background: rgb(var(--brand)); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: rgb(84 125 255); }
   .btn-ghost { border: 1px solid var(--edge-strong); color: rgb(var(--text)); }
   .btn-ghost:hover:not(:disabled) { border-color: rgb(var(--glow)); color: rgb(var(--glow)); }
-  .btn-pay { background: rgb(var(--pay)); color: rgb(6 26 14); }
+  .btn-pay { background: rgb(var(--pay)); color: rgb(var(--char)); }
   .btn-pay:hover:not(:disabled) { filter: brightness(1.08); }
   /* The arrow tile inside a main button. */
-  .btn-tile { display: grid; place-items: center; width: 24px; height: 24px; margin-right: -0.35rem; border-radius: 7px; background: rgb(var(--char)); color: rgb(var(--glow)); transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .btn-tile { display: grid; place-items: center; width: 24px; height: 24px; margin-right: -0.35rem; border-radius: 7px; background: rgb(255 255 255 / 0.18); color: #fff; transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1); }
   .btn:hover .btn-tile { transform: translateX(3px); }
 
   .field { width: 100%; min-height: 48px; border-radius: 11px; border: 1px solid var(--edge-strong); background: rgb(var(--ink)); padding: 0.6rem 0.9rem; }
@@ -67,7 +66,7 @@
   .link:hover { text-decoration: underline; }
 
   .table-clean { width: 100%; border-collapse: collapse; text-align: left; }
-  .table-clean th { font-weight: 480; color: rgb(var(--faint)); font-size: 0.85rem; padding: 0.7rem 0.9rem; white-space: nowrap; }
+  .table-clean th { font-weight: 400; color: rgb(var(--faint)); font-size: 0.85rem; padding: 0.7rem 0.9rem; white-space: nowrap; }
   .table-clean td { padding: 0.8rem 0.9rem; border-top: 1px solid var(--edge); }
 }
 

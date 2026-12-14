@@ -51,8 +51,8 @@ export function LiquidityChart({ points, L0, from, to, height = 340, caption }: 
       >
         <defs>
           <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="rgb(var(--ember))" stopOpacity="0.32" />
-            <stop offset="1" stopColor="rgb(var(--ember))" stopOpacity="0.02" />
+            <stop offset="0" stopColor="rgb(var(--brand))" stopOpacity="0.32" />
+            <stop offset="1" stopColor="rgb(var(--brand))" stopOpacity="0.02" />
           </linearGradient>
         </defs>
         {STEP_KS.map((k) => {
@@ -67,11 +67,11 @@ export function LiquidityChart({ points, L0, from, to, height = 340, caption }: 
           return <text key={k} x={W - PAD.r + 10} y={y} className="num" fontSize="12" fill={crossed ? "rgb(var(--text))" : "rgb(var(--faint))"}>−{k}%{crossed ? " paid" : ""}</text>;
         })}
         {points.length > 1 ? <path d={`${g.line}L${g.x(last.takenAt)},${height - PAD.b}L${g.x(points[0].takenAt)},${height - PAD.b}Z`} fill={`url(#${id})`} /> : null}
-        <path d={g.line} fill="none" stroke="rgb(var(--ember))" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+        <path d={g.line} fill="none" stroke="rgb(var(--brand))" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
         <line x1={PAD.l} x2={W - PAD.r} y1={height - PAD.b} y2={height - PAD.b} stroke="var(--edge)" />
         <text x={PAD.l} y={height - 8} fontSize="12" fill="rgb(var(--faint))">{when(new Date(g.t0).toISOString())}</text>
         <text x={W - PAD.r} y={height - 8} fontSize="12" textAnchor="end" fill="rgb(var(--faint))">{when(new Date(g.t1).toISOString())}</text>
-        <circle cx={g.x((at ?? last).takenAt)} cy={g.y((at ?? last).totalReserveUsd)} r="5" fill="rgb(var(--ember))" stroke="rgb(var(--surface))" strokeWidth="2" />
+        <circle cx={g.x((at ?? last).takenAt)} cy={g.y((at ?? last).totalReserveUsd)} r="5" fill="rgb(var(--brand))" stroke="rgb(var(--surface))" strokeWidth="2" />
         {at ? <line x1={g.x(at.takenAt)} x2={g.x(at.takenAt)} y1={PAD.t} y2={height - PAD.b} stroke="var(--edge-strong)" /> : null}
       </svg>
       {at ? (
