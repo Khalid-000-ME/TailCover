@@ -10,6 +10,7 @@ const { takeReading, loadReadings, crossings, maxDrawdown } = require("../lib/re
 const { settle, nextAction } = require("../lib/settlement.cjs");
 const { sha256Hex } = require("../lib/canonical.cjs");
 const { fairNow } = require("../lib/quote.cjs");
+const { swapTransaction, claimTransaction } = require("../lib/buy.cjs");
 const { refundSteps } = require("./refund.cjs");
 
 const log = (...a) => console.log(new Date().toISOString(), ...a);
@@ -86,6 +87,11 @@ async function demoTick() {
   });
 }
 
+async function sendSwap(client, keeper, market, side, usdc) {
+  const tx = await swapTransaction(client, keeper.publicKey, { market, side, usdcIn: usdc, tokens: 0 }, { creator: keeper.publicKey });
+  return chain.send(tx.instructions, [keeper]);
+}
+
 /** Nudge each uncrossed step back to fair value when it has drifted over 5%. */
 const BAND = 0.05;
 async function rebalance() {
@@ -105,7 +111,7 @@ async function rebalance() {
       const usdc = Math.min(t.usdcIn, left);
       if (usdc < 0.01) continue;
       await ensureUsdc(keeper.publicKey, usdc);
-      const sig = await client.send.swap(new PublicKey(s.market), t.side === "yes" ? "usdcToYes" : "usdcToNo", pricing.toRaw(usdc), 0);
+      const sig = await sendSwap(client, keeper, s.market, t.side, usdc);
       left -= usdc;
       spend.push({ at: Date.now(), usdc });
       store.writeJson(spendFile, spend);
@@ -158,13 +164,12 @@ async function resolveEpoch(epoch) {
     const market = new PublicKey(s.market);
     /* It may already be resolved if we crashed before saving. */
     let sig = null;
-    if (!(await client.fetchMarket(market)).resolved) sig = await client.send.resolveMarket(market, side.toLowerCase());
+    if (!(await client.fetchMarket(market)).resolved) sig = await chain.send([ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 }), await client.ix.resolveMarket({ signer: keeper.publicKey, market, side: side.toLowerCase() })], [keeper]);
     await store.updateEpoch(epoch.epochId, (e) => Object.assign(e.steps.find((x) => x.k === s.k), { resolved: side, resolveTx: sig }));
     log(`resolved ${epoch.symbol} -${s.k}% ${side}  ${sig ?? "(already on chain)"}`);
   }
 
   /* Cash in what our own wallets hold. */
-  const { claimTransaction } = require("../lib/buy.cjs");
   const wallets = new Map([chain.deskKey(), keeper].map((k) => [k.publicKey.toBase58(), k]));
   for (const kp of wallets.values()) {
     const mints = epoch.steps.map((s) => (want.get(s.k) === "YES" ? s.yesMint : s.noMint));

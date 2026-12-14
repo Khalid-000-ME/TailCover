@@ -8,6 +8,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import bs58 from "bs58";
 import type { Transaction } from "@solana/web3.js";
 import { api } from "@/lib/fetcher";
+import { sendAndWait } from "@/lib/confirm.cjs";
 
 const KEY = "tailcover-burner";
 const RPC = process.env.NEXT_PUBLIC_SOLANA_RPC_URL || "https://api.devnet.solana.com";
@@ -91,8 +92,8 @@ export function WalletProvider({ children }: { children: ReactNode }) {
         await refresh();
       },
       sign: async (b64) => toB64((await signTx(b64)).serialize({ requireAllSignatures: false })),
-      sendAll: async ({ txs, blockhash, lastValidBlockHeight }, onState) => {
-        const { Connection } = await web3();
+      sendAll: async ({ txs, lastValidBlockHeight }, onState) => {
+        const { Connection, Transaction } = await web3();
         const c = new Connection(RPC, "confirmed");
         const signed = [];
         for (const t of txs) signed.push({ k: t.k, raw: (await signTx(t.tx)).serialize() });
@@ -101,9 +102,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
           signed.map(async ({ k, raw }) => {
             onState(k, "sending");
             try {
-              const signature = await c.sendRawTransaction(raw, { maxRetries: 8 });
-              const res = await c.confirmTransaction({ signature, blockhash, lastValidBlockHeight }, "confirmed");
-              if (res.value.err) throw new Error(JSON.stringify(res.value.err));
+              const signature: string = await sendAndWait(c, raw, bs58.encode(Transaction.from(raw).signature!), lastValidBlockHeight);
               landed[k] = signature;
               onState(k, "done", signature);
             } catch (e) {
