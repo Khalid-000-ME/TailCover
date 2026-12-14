@@ -4,7 +4,7 @@
  * Next.js loads .env.local by itself, but the keeper scripts and the devnet
  * tests run under plain Node and would otherwise see none of it. Values
  * already in the environment always win, so an explicit
- * `PYTH_HERMES_API_KEY=... node keeper/...` overrides the file.
+ * `COINGECKO_API_KEY=... node keeper/...` overrides the file.
  */
 const fs = require("node:fs");
 const path = require("node:path");
