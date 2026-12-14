@@ -7,13 +7,13 @@ const iso = (h: number) => new Date(open + h * 3.6e6).toISOString();
 const epoch = { epochId: "M:d", L0: 10_000, openedAt: iso(0), expiresAt: iso(168), status: "open" };
 const at = (h: number, usd: number, valid = true) => ({ takenAt: iso(h), totalReserveUsd: usd, valid, canonicalHash: `h${h}`, pools: [] });
 const hourly = (f: (h: number) => number) => Array.from({ length: 168 }, (_, h) => at(h, f(h)));
-const outcomes = (rs: unknown[], e = epoch) => settle(e, rs as never).outcomes.map((o) => o.outcome);
+const outcomes = (rs: unknown[], e = epoch) => settle(e, rs as never).outcomes.map((o: { outcome: string }) => o.outcome);
 
 describe("settle", () => {
   it("uses the deepest valid reading, even if liquidity came back", () => {
     const s = settle(epoch, hourly((h) => (h === 40 ? 3_000 : 9_000)) as never);
     expect(s.maxDrawdown).toBeCloseTo(0.7);
-    expect(s.outcomes.map((o) => o.outcome)).toEqual(["YES", "YES", "NO", "NO", "NO"]);
+    expect(s.outcomes.map((o: { outcome: string }) => o.outcome)).toEqual(["YES", "YES", "NO", "NO", "NO"]);
     expect(s.decidedBy?.takenAt).toBe(iso(40));
   });
   it("splits 49.99% from 50.00%", () => {
