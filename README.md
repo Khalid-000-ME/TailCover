@@ -13,6 +13,20 @@ Pay a small fee to cover a long-tail Solana token for seven days. If its liquidi
 | Data | [CoinGecko onchain API](https://www.coingecko.com/en/api) |
 | Markets | pm-AMM, program [`GV1FMGHR…TwN16y`](https://solscan.io/account/GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y?cluster=devnet) |
 
+## Proof on devnet
+
+One full run of `npm run e2e` on 14 December 2026: $100 of cover bought for $27.06, $19.80 collected early, $20.00 claimed at settlement. Its readings are a labelled demo replay; the transactions are real.
+
+| Step | Transactions |
+|---|---|
+| Open five markets | [-50%](https://solscan.io/tx/3wkMsGabJ4w8VMEQiXNd2xGHg1i8e7C2GSn4orMxHm6GboAr4GHTiaYAFWsXsR3hwapDPe7Gy8mfhZqBDheEmANm?cluster=devnet), [-65%](https://solscan.io/tx/UiEKAkYvzXJHHmHzxCjDy6k9eRyhK1kfxscSTnn3TrcrE6MoqgHPqypxAVKaYMSwXuu9ucQbaVznNHYjwzTdX7L?cluster=devnet), [-80%](https://solscan.io/tx/iB2m8b771JVgxFJAcePF48KcsbyHm9NovFtA7UZZRGZua3wP6TesDweMDYaLzjXgFphAJ5AYCrwDSkMg2runBDy?cluster=devnet), [-90%](https://solscan.io/tx/5CAC3byhvdpLwz2TkE2gKox5V2N3mJBox8LAwvcgBSZ4uW38QNQDYC81RnwjCtXtMDC7nkXGjwcQwfYSXmPzu1f1?cluster=devnet), [-95%](https://solscan.io/tx/SLzFFBn4W65GBVpPVJ8LQ354ivAMy68NcNs4RQwNbrwfNfLGM6kqqyi5HZCdkwooqFAG61mf26WZpQgV1eRfUp8?cluster=devnet) |
+| Buy cover at each step | [-50%](https://solscan.io/tx/64tLvC4ns1UcaherYw8PWSRZRKZFoAiucNk43XP6gdepSeZ6iEKrUdzWjBcgE1zvS75BvMVvYGLTnUEwxXoNyWYc?cluster=devnet), [-65%](https://solscan.io/tx/2eDXqw5KnUE5rATT62iFNiVE3jX5uMPxBw7EBR4UdP5pfaCKLWkZpoAqpdJegXMEVCmkYRPkMqCzzrT2jhKWMSZU?cluster=devnet), [-80%](https://solscan.io/tx/4JsctHPAzwTmmjVqx6je64UNzucqWiewhJ1nQg1UBkdYbG7TVjDtDVvanMB4G9VU3Tq7nWnWU9enz9boU6xhTGFH?cluster=devnet), [-90%](https://solscan.io/tx/3xxGZw7YKLxDR3EqxyFNjyh9sQRdNqa2X7yihXYcS5jKefy4NHYf5DXrUn3k3v2eCL8x7t2jPsVXYsEgM8FHGNdM?cluster=devnet), [-95%](https://solscan.io/tx/56sXg8L4HndaVJoDR95EkzW7PKc25ihBWRaSguNmh5pjAkd1dvqK5RRAKusPatcfRPD7iveD148b6VcwYUPW1LM5?cluster=devnet) |
+| Collect 50% early, in one transaction | [$19.80](https://solscan.io/tx/2SfDDU6B84BtndHMukF55YHEbkfzzRF4jinfkwyQKncCmjFdfi2Uz8W6FmH1CHxJcSKxedfoSLdPYymDW81abqWJ?cluster=devnet) |
+| Resolve | [-50%](https://solscan.io/tx/3gCHXcyYfSH76peWzvUy5KuLAFyeWczcnDgT7euScQFzt7RN8JsSdiKUyL6vwpf8W3eifvDYsFM36yxTLbofPbHC?cluster=devnet), [-65%](https://solscan.io/tx/596LUSqNzT7i2bigPivciF9aenJdXFc6dJJvykunv31VPGCRQsaFkLnQtz79vMikeaUvRcxmV75GQoiJ2Z7GtnVv?cluster=devnet), [-80%](https://solscan.io/tx/29kkKRErDShieDk7RvWY24tsokWH5USR9RzhWh3eYJ5kd3Rdehy2FoiTyGvRu93F5HnbDo7drA4Uv8KVTcbMVQhN?cluster=devnet), [-90%](https://solscan.io/tx/PBweVor6ifu5UTN7oYqtK3SFmmwTPFEkdLBdBNF53Ht2dbRAcsBUkKwd9end8hp6ruPnjXsd3WLmExMmUKTLSby?cluster=devnet), [-95%](https://solscan.io/tx/Xkun5Nau7zusgCP7gis2paWrWRQhqEtkU3qLxixbRErB4iiByF2tD1du8t1dteTtHmmN5jTsETMGrxEfmJp3WTj?cluster=devnet) |
+| Claim the 65% step | [$20.00](https://solscan.io/tx/5iE7TSTEUTeyCga3xquiAwQcGJpMNDYg6WqS1jRyXuu9CjY5Fu13Ycx6TEJfmkSDmtbudFwNjQtngXc18K31SKQd?cluster=devnet) |
+
+Test USDC is [`DqJU2oej…8r7h`](https://solscan.io/token/DqJU2oejziSoQYmdLAPpi29ohHJhFdVEMVPQuKrn8r7h?cluster=devnet).
+
 ## What it does
 
 Small tokens rarely die by price alone. The pool is pulled or drained, and there is nobody left to sell to. Tailcover covers that.
