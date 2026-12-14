@@ -1,0 +1,26 @@
+# dependencies and build output
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+
+# secrets and keys: never commit these
+.env
+.env.local
+.env*.local
+*.keypair.json
+*-keypair.json
+
+# local working material
+tailcover-PRD.md
+*.mp4
+scratch/
+*.log
+.DS_Store
+.claude/
+
+# runtime state (see data/README.md for what is committed)
+data/runtime/
+data/replays/raw/
+data/.locks/
