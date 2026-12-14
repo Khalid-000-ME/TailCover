@@ -6,6 +6,17 @@ import { exampleLiquidity } from "./curve";
  */
 const SAMPLES = 96;
 
+/** The curve with its corners eased out, so the light falls in one sweep. */
+const soft = (t: number) => {
+  let sum = 0, weight = 0;
+  for (let d = -0.12; d <= 0.1201; d += 0.01) {
+    const g = Math.exp(-((d / 0.05) ** 2));
+    sum += g * exampleLiquidity(Math.min(1, Math.max(0, t + d)));
+    weight += g;
+  }
+  return sum / weight;
+};
+
 const VERT = `#version 300 es
 in vec2 p; out vec2 uv; void main(){ uv = p * .5 + .5; gl_Position = vec4(p, 0., 1.); }`;
 
@@ -26,7 +37,7 @@ void main(){
   /* Reeds keep one width on every screen. */
   float w = 34. * dpr / res.x;
   float phase = uv.x / w * 6.2831853;
-  float x = uv.x + sin(phase) * w * .3;
+  float x = uv.x + sin(phase) * w * .02;
   float y = uv.y;
 
   /* Liquidity not reached yet lies low, and the front is soft. */
@@ -80,7 +91,7 @@ export function createGlass(canvas: HTMLCanvasElement, colors: Record<"ink" | "b
   gl.vertexAttribPointer(gl.getAttribLocation(program, "p"), 2, gl.FLOAT, false, 0, 0);
 
   const u = (n: string) => gl.getUniformLocation(program, n);
-  gl.uniform1fv(u("curve"), Float32Array.from({ length: SAMPLES }, (_, i) => exampleLiquidity(i / (SAMPLES - 1))));
+  gl.uniform1fv(u("curve"), Float32Array.from({ length: SAMPLES }, (_, i) => soft(i / (SAMPLES - 1))));
   for (const [n, c] of Object.entries(colors)) gl.uniform3fv(u(n), c.map((x) => x / 255));
   const at = { res: u("res"), t: u("t"), shown: u("shown"), fade: u("fade"), dpr: u("dpr") };
 

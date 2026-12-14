@@ -8,8 +8,15 @@ import { CROSSES, STEPS } from "./curve";
 import { createGlass } from "./glass";
 
 const RUN = 5600;
-const HOLD = 4200;
-const FADE = 800;
+const HOLD = 2600;
+const REST = 500;
+const LOOP = RUN + HOLD + RUN + REST;
+
+/** 0 to 1 and back again, slowing into each turn. */
+const progress = (ms: number) => {
+  const t = ms < RUN ? ms / RUN : ms < RUN + HOLD ? 1 : Math.max(0, 1 - (ms - RUN - HOLD) / RUN);
+  return 0.5 - Math.cos(Math.PI * t) / 2;
+};
 
 /** The hero picture: seven days of liquidity draining away, a payout landing at each step. */
 export function Curtain() {
@@ -24,20 +31,20 @@ export function Curtain() {
     const paint = createGlass(el, { ink: rgb("surface"), brand: rgb("brand"), glow: rgb("glow") });
     let raf = 0, start = 0, visible = true, last = -1;
 
-    const draw = (now: number, ms: number) => {
-      const t = Math.min(1, ms / RUN);
-      const left = ms - RUN - HOLD;
-      paint?.({ time: now / 1000, shown: t * 1.12, fade: left > 0 ? Math.max(0, 1 - left / FADE) : Math.min(1, ms / 500) });
-      const n = left > 0 ? 0 : CROSSES.filter((c) => t * 1.12 >= c + 0.03).length;
+    const draw = (now: number, t: number, fade: number) => {
+      /* Turns back before the panel is empty. */
+      const shown = 0.3 + t * 0.82;
+      paint?.({ time: now / 1000, shown, fade });
+      const n = CROSSES.filter((c) => shown >= c + 0.03).length;
       if (n !== last) setPaid((last = n));
     };
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
       if (!visible) return;
       start ||= now;
-      draw(now, (now - start) % (RUN + HOLD + FADE));
+      draw(now, progress((now - start) % LOOP), Math.min(1, (now - start) / 500));
     };
-    const still = () => reduce && draw(0, RUN);
+    const still = () => reduce && draw(0, 1, 1);
     const ro = new ResizeObserver(still);
     ro.observe(el);
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
