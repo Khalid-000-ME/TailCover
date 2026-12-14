@@ -32,7 +32,7 @@ export function MarketsView() {
           </table>
         </div>
       ) : null}
-      {waiting.length ? (
+      {!epochs.loading && waiting.length ? (
         <section className={open.length ? "mt-14" : ""}>
           <h2 className="display text-2xl">{open.length ? "Not open yet" : "Tokens you can cover"}</h2>
           <p className="mt-2 text-dim">Prices here are the model&apos;s. Opening cover puts them on the market.</p>

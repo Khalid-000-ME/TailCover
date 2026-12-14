@@ -14,13 +14,12 @@ export const GET = (req: Request) =>
   route(async () => {
     const status = new URL(req.url).searchParams.get("status");
     const all = (store.loadEpochs() as EpochView[]).filter((e) => !status || e.status === status);
-    return Promise.all(
-      all.map(async (e) => {
-        if (e.status !== "open") return e;
-        const pools = await remember(`prices:${e.epochId}`, 20_000, () => chain.fetchPools(e.steps.map((s) => s.market))).catch(() => null);
-        return { ...e, steps: e.steps.map((s, i) => ({ ...s, price: pools?.[i].price })) };
-      }),
-    );
+    const markets = all.filter((e) => e.status === "open").flatMap((e) => e.steps.map((s) => s.market));
+    const prices = await remember(`prices:${markets.length}:${markets.at(-1)}`, 20_000, async () => {
+      const pools = (await chain.fetchPools(markets)) as { price: number }[];
+      return new Map(markets.map((m, i) => [m, pools[i].price]));
+    }).catch(() => null);
+    return all.map((e) => ({ ...e, steps: e.steps.map((s) => ({ ...s, price: prices?.get(s.market) })) }));
   });
 
 /** Opening an epoch spends the keeper's SOL, so strangers can only ask so often. */
