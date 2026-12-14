@@ -7,11 +7,12 @@ import type { TokenSummary } from "@/lib/types";
 import { TokenIcon } from "@/components/TokenIcon";
 import { Attribution } from "@/components/ui";
 import { FocusLines } from "@/components/motion";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReduced } from "@/components/motion/useReduced";
 
 export function TokenRail() {
   const { data } = useApi<TokenSummary[]>("/api/tokens/curated", 60_000);
-  const reduce = useReducedMotion();
+  const reduce = useReduced();
   const tokens = data?.filter((t) => t.eligible) ?? [];
   if (data && !tokens.length) return null;
   const oldest = tokens.map((t) => t.readAt).sort()[0];
@@ -23,7 +24,7 @@ export function TokenRail() {
       </div>
       <ul className="mt-12 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         {(data ? tokens : Array.from({ length: 4 }, () => null)).map((t, i) => (
-          <motion.li key={t?.mint ?? i} initial={reduce ? false : { opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "0px 0px -8% 0px" }} transition={{ duration: 0.6, delay: (i % 4) * 0.08, ease: [0.22, 1, 0.36, 1] }}>
+          <motion.li key={t?.mint ?? i} initial={reduce ? false : { opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "0px 0px -8% 0px" }} transition={reduce ? { duration: 0 } : { duration: 0.6, delay: (i % 4) * 0.08, ease: [0.22, 1, 0.36, 1] }}>
             {t ? (
               <Link href={`/token/${t.mint}`} className="card group block h-full p-5 transition-colors hover:border-glow/60">
                 <span className="flex items-center gap-3"><TokenIcon src={t.imageUrl} symbol={t.symbol} /><span className="min-w-0"><span className="block truncate font-medium">{t.symbol}</span><span className="block truncate text-sm text-faint">{t.name}</span></span></span>

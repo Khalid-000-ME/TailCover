@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReduced } from "@/components/motion/useReduced";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Wordmark } from "./Logo";
 import { Attribution } from "./ui";
@@ -12,7 +13,7 @@ export type Slide = { title: ReactNode; body?: ReactNode; gecko?: boolean };
 /** Full-screen slides: arrow keys, space, or the buttons. F for full screen. */
 export function Deck({ slides }: { slides: Slide[] }) {
   const [i, setI] = useState(0);
-  const reduce = useReducedMotion();
+  const reduce = useReduced();
   const go = useCallback((d: number) => setI((x) => Math.min(slides.length - 1, Math.max(0, x + d))), [slides.length]);
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
@@ -37,7 +38,7 @@ export function Deck({ slides }: { slides: Slide[] }) {
       <div className="flex items-center gap-3">
         <button type="button" aria-label="Previous slide" disabled={i === 0} onClick={() => go(-1)} className="btn btn-ghost !px-3"><ArrowLeft className="h-5 w-5" /></button>
         <button type="button" aria-label="Next slide" disabled={i === slides.length - 1} onClick={() => go(1)} className="btn btn-primary !px-3"><ArrowRight className="h-5 w-5" /></button>
-        <div className="ml-2 h-1 flex-1 overflow-hidden rounded-full bg-raised"><div className="h-full rounded-full bg-ember transition-[width] duration-300" style={{ width: `${((i + 1) / slides.length) * 100}%` }} /></div>
+        <div className="ml-2 h-1 flex-1 overflow-hidden rounded-full bg-raised"><div className="h-full rounded-full bg-brand transition-[width] duration-300" style={{ width: `${((i + 1) / slides.length) * 100}%` }} /></div>
       </div>
     </main>
   );

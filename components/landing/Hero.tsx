@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { useReduced } from "@/components/motion/useReduced";
 import { FocusLines, Reveal } from "@/components/motion";
 import { Curtain } from "./Curtain";
 import { TokenSearch } from "./TokenSearch";
@@ -9,7 +10,7 @@ import { TokenSearch } from "./TokenSearch";
 /** Two panels in a frame. Scrolling tips the frame back and the page slides over it. */
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReduced();
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const scale = useTransform(p, [0, 1], [1, 0.9]);
   const rotateX = useTransform(p, [0, 1], [0, 9]);

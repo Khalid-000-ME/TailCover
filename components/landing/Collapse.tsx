@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
+import { useReduced } from "@/components/motion/useReduced";
 import { Count } from "@/components/motion";
 import { usd } from "@/lib/format";
 import { CROSSES, STEPS, exampleLiquidity } from "./curve";
@@ -12,7 +13,7 @@ const path = Array.from({ length: 161 }, (_, i) => `${i ? "L" : "M"}${((i / 160)
 /** Pinned while you scroll: your scroll drains the pools, and each step pays. */
 export function Collapse() {
   const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReduced();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const t = useTransform(scrollYProgress, [0.06, 0.88], [0, 1], { clamp: true });
   const [now, setNow] = useState(0);
@@ -31,12 +32,12 @@ export function Collapse() {
             <div className="mt-6 sm:mt-10">
               <svg viewBox={`-2 -6 ${W + 4} ${H + 8}`} className="max-h-[42svh] w-full overflow-visible" role="img" aria-label="Example liquidity falling from its baseline to 3.5% over seven days">
                 <defs>
-                  <linearGradient id="fall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="rgb(var(--ember))" stopOpacity=".42" /><stop offset="1" stopColor="rgb(var(--ember))" stopOpacity="0" /></linearGradient>
+                  <linearGradient id="fall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="rgb(var(--brand))" stopOpacity=".42" /><stop offset="1" stopColor="rgb(var(--brand))" stopOpacity="0" /></linearGradient>
                   <clipPath id="seen"><motion.rect x={-4} y={-20} height={H + 40} width={reduce ? W + 8 : clip} /></clipPath>
                 </defs>
                 {STEPS.map((k, i) => <line key={k} x1="0" x2={W} y1={H - (1 - k / 100) * H * 0.94} y2={H - (1 - k / 100) * H * 0.94} stroke={i < paid ? "rgb(var(--pay))" : "var(--edge-strong)"} strokeDasharray={i < paid ? undefined : "3 6"} />)}
                 <path d={path} fill="none" stroke="var(--edge)" strokeWidth="2" />
-                <g clipPath="url(#seen)"><path d={`${path}L${W},${H}L0,${H}Z`} fill="url(#fall)" /><path d={path} fill="none" stroke="rgb(var(--ember))" strokeWidth="3" strokeLinejoin="round" /></g>
+                <g clipPath="url(#seen)"><path d={`${path}L${W},${H}L0,${H}Z`} fill="url(#fall)" /><path d={path} fill="none" stroke="rgb(var(--brand))" strokeWidth="3" strokeLinejoin="round" /></g>
                 <circle cx={W * at} cy={H - left * H * 0.94} r="7" fill="rgb(var(--glow))" stroke="rgb(var(--ink))" strokeWidth="3" />
               </svg>
             </div>
