@@ -10,19 +10,25 @@
  */
 const cg = require("../lib/sources/coingecko.cjs");
 const store = require("../lib/store.cjs");
+const { listReplays } = require("../lib/epochs.cjs");
 const { eligibility, poolFeatures, DENY } = require("../lib/features.cjs");
 
 const WANT = 8;
 async function main() {
   const queue = process.argv.slice(2);
   for (let page = 1; page <= 4; page++) {
-    for (const d of await cg.getPoolList("trending_pools", page).catch(() => [])) queue.push(d.relationships.base_token.data.id.replace("solana_", ""));
+    for (const d of await cg.getPoolList("trending_pools", page).catch(() => [])) {
+      /* Already collapsed: nothing left to cover. */
+      if (Number(d.attributes.price_change_percentage?.h24) < -50) continue;
+      queue.push(d.relationships.base_token.data.id.replace("solana_", ""));
+    }
   }
+  const replayed = new Set(listReplays().map((r) => r.mint));
   const picked = [];
   const symbols = new Set();
   for (const mint of new Set(queue)) {
     if (picked.length >= WANT) break;
-    if (DENY.has(mint)) continue;
+    if (DENY.has(mint) || replayed.has(mint)) continue;
     try {
       const { pools, pageCount } = await cg.fetchAllPools(mint, async (p) => {
         if (/page=[4-9]/.test(p)) throw new Error("too many pools");
