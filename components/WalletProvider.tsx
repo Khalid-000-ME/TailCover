@@ -8,7 +8,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import bs58 from "bs58";
 import type { Transaction } from "@solana/web3.js";
 import { api } from "@/lib/fetcher";
-import { sendAndWait } from "@/lib/confirm.cjs";
+import { sendBatch } from "@/lib/confirm.cjs";
 
 const KEY = "tailcover-burner";
 const RPC = process.env.NEXT_PUBLIC_SOLANA_RPC_URL || "https://api.devnet.solana.com";
@@ -94,23 +94,20 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       sign: async (b64) => toB64((await signTx(b64)).serialize({ requireAllSignatures: false })),
       sendAll: async ({ txs, lastValidBlockHeight }, onState) => {
         const { Connection, Transaction } = await web3();
-        const c = new Connection(RPC, "confirmed");
-        const signed = [];
-        for (const t of txs) signed.push({ k: t.k, raw: (await signTx(t.tx)).serialize() });
+        const c = new Connection(RPC, { commitment: "confirmed", disableRetryOnRateLimit: true });
+        const items: { k: number; raw: Uint8Array; signature: string }[] = [];
+        for (const t of txs) {
+          const raw = (await signTx(t.tx)).serialize();
+          items.push({ k: t.k, raw, signature: bs58.encode(Transaction.from(raw).signature!) });
+          onState(t.k, "sending");
+        }
         const landed: Record<number, string> = {};
-        await Promise.all(
-          signed.map(async ({ k, raw }) => {
-            onState(k, "sending");
-            try {
-              const signature: string = await sendAndWait(c, raw, bs58.encode(Transaction.from(raw).signature!), lastValidBlockHeight);
-              landed[k] = signature;
-              onState(k, "done", signature);
-            } catch (e) {
-              console.error(`step ${k}`, e);
-              onState(k, "failed");
-            }
-          }),
-        );
+        await sendBatch(c, items, lastValidBlockHeight, (i: number, error: Error | null) => {
+          const { k, signature } = items[i];
+          if (error) console.error(`step ${k}`, error);
+          else landed[k] = signature;
+          onState(k, error ? "failed" : "done", error ? undefined : signature);
+        });
         await refresh();
         return landed;
       },
