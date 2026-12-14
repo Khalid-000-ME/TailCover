@@ -100,7 +100,9 @@ async function rebalance() {
   let left = CONFIG.rebalanceDailyUsdc - spend.reduce((s, x) => s + x.usdc, 0);
   const keeper = chain.keeperKey();
   const client = chain.signingClient(keeper);
-  await each(openNow(), "rebalance", async (epoch) => {
+  /* Demos, and epochs already paying out, sell no cover: their prices need no defending. */
+  const selling = openNow().filter((e) => !e.demo && !e.steps.some((x) => x.crossedAt));
+  await each(selling, "rebalance", async (epoch) => {
     const { fair } = await fairNow(epoch);
     for (let i = 0; i < epoch.steps.length; i++) {
       const s = epoch.steps[i];
