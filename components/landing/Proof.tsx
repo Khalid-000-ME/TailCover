@@ -82,10 +82,10 @@ function Flip() {
     <div className="absolute inset-0 grid place-items-center" style={{ perspective: 900 }} aria-hidden="true">
       <div className="turn relative h-[178px] w-[128px]">
         <div className="absolute inset-0 flex flex-col justify-between rounded-2xl bg-gradient-to-br from-[#7f9cff] via-brand to-[#1a318f] p-4 text-white shadow-2xl">
-          <Mark className="h-6 w-6" /><span><span className="figure block text-2xl">−65%</span><span className="text-sm font-medium">400 cover</span></span>
+          <Mark className="h-6 w-6" /><span><span className="figure block text-2xl">−65%</span><span className="text-sm font-medium">Your cover</span></span>
         </div>
         <div className="absolute inset-0 flex flex-col justify-between rounded-2xl bg-gradient-to-br from-[#f1ffd0] via-pay to-[#7fa32e] p-4 text-char shadow-2xl" style={{ transform: "rotateY(180deg)" }}>
-          <Check className="h-6 w-6" strokeWidth={3} /><span><span className="figure block text-2xl">$396</span><span className="text-sm font-medium">USDC paid</span></span>
+          <Check className="h-6 w-6" strokeWidth={3} /><span><span className="figure block text-2xl">USDC</span><span className="text-sm font-medium">In your wallet</span></span>
         </div>
       </div>
     </div>

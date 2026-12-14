@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
 import { useReduced } from "@/components/motion/useReduced";
 import { Count } from "@/components/motion";
-import { usd } from "@/lib/format";
 import { CROSSES, STEPS, exampleLiquidity } from "./curve";
 
 const W = 640, H = 420;
@@ -30,7 +29,7 @@ export function Collapse() {
           <div className="lg:order-1">
             <h2 id="collapse" className="display title-type">One line falls.<br />Five payments land.</h2>
             <div className="mt-6 sm:mt-10">
-              <svg viewBox={`-2 -6 ${W + 4} ${H + 8}`} className="max-h-[42svh] w-full overflow-visible" role="img" aria-label="Example liquidity falling from its baseline to 3.5% over seven days">
+              <svg viewBox={`-2 -6 ${W + 4} ${H + 8}`} className="max-h-[42svh] w-full overflow-visible" role="img" aria-label="Liquidity falling from its baseline to almost nothing">
                 <defs>
                   <linearGradient id="fall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="rgb(var(--brand))" stopOpacity=".42" /><stop offset="1" stopColor="rgb(var(--brand))" stopOpacity="0" /></linearGradient>
                   <clipPath id="seen"><motion.rect x={-4} y={-20} height={H + 40} width={reduce ? W + 8 : clip} /></clipPath>
@@ -46,15 +45,16 @@ export function Collapse() {
             <p className="text-dim">Liquidity left</p>
             <p className="figure text-3xl">{Math.round(Math.min(1, left) * 100)}%</p>
             <p className="mt-4 text-dim sm:mt-8">Paid to you</p>
-            <p className="figure text-5xl text-pay sm:text-6xl"><Count value={paid * 400} format={(n) => usd(Math.round(n), 0)} /></p>
+            <p className="figure text-5xl text-pay sm:text-6xl"><Count value={paid * 20} format={(n) => `${Math.round(n)}%`} /></p>
+            <p className="text-sm text-dim">of your cover</p>
             <ol className="mt-5 sm:mt-8">
               {STEPS.map((k, i) => (
                 <li key={k} className={`flex justify-between border-t border-edge py-1.5 transition-colors duration-300 sm:py-2.5 ${i < paid ? "text-text" : "text-faint"}`}>
-                  <span>Falls {k}%</span><span className={`num ${i < paid ? "text-pay" : ""}`}>+$400</span>
+                  <span>Falls {k}%</span><span className={`num ${i < paid ? "text-pay" : ""}`}>+20%</span>
                 </li>
               ))}
             </ol>
-            <p className="mt-4 text-sm text-faint">Illustrative week, $2,000 covered. Pulled pool or heavy selling, the cause doesn&apos;t matter.</p>
+            <p className="mt-4 text-sm text-faint">Pulled pool or heavy selling, the cause doesn&apos;t matter.</p>
           </div>
         </div>
       </div>
