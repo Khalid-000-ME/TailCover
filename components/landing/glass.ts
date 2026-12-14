@@ -1,8 +1,8 @@
 import { exampleLiquidity } from "./curve";
 
 /**
- * Draws the example curve as a body of light behind reeded glass. Each reed
- * bends what is behind it, so the edge breaks into soft strips.
+ * Draws the curve as a body of light behind reeded glass. The bend is one
+ * continuous wave, so the light ripples from reed to reed and never breaks.
  */
 const SAMPLES = 96;
 
@@ -24,10 +24,9 @@ float noise(vec2 q){ return fract(52.9829189 * fract(dot(q, vec2(.06711056, .005
 
 void main(){
   /* Reeds keep one width on every screen. */
-  float w = 30. * dpr / res.x;
-  float l = fract(uv.x / w);
-  float lens = (l - .5) * (1. - .35 * abs(l - .5));
-  float x = uv.x + lens * w * 2.1;
+  float w = 34. * dpr / res.x;
+  float phase = uv.x / w * 6.2831853;
+  float x = uv.x + sin(phase) * w * .3;
   float y = uv.y;
 
   /* Liquidity not reached yet lies low, and the front is soft. */
@@ -48,10 +47,10 @@ void main(){
   vec3 col = mix(ink, c, body * on);
   col += brand * bloom * (1. - body);
 
-  /* A thin, faint glint down one side of each reed. */
-  float glint = smoothstep(.10, 0., abs(l - .07)) * .07;
-  col += glint * mix(brand, glow, .5) * (.2 + body);
-  col *= 1. - .16 * smoothstep(.7, 1., l);
+  /* Rounded reeds: light on one shoulder, shade on the other, no edges. */
+  float round = cos(phase + .9);
+  col *= 1. + .13 * round;
+  col += pow(max(round, 0.), 6.) * .035 * mix(brand, glow, .5) * (.25 + body);
 
   col = mix(ink, col, fade);
   col += (noise(gl_FragCoord.xy) - .5) / 70.;

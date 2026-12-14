@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
+import { EASE } from "@/components/motion";
 import { useReduced } from "@/components/motion/useReduced";
 import { CROSSES, STEPS } from "./curve";
 import { createGlass } from "./glass";
@@ -50,27 +51,19 @@ export function Curtain() {
   }, [reduce]);
 
   return (
-    <div className="absolute inset-0" role="img" aria-label="Example: as a token's liquidity falls past 50, 65, 80, 90 and 95 percent, five payouts of $400 arrive, $2,000 in all.">
+    <div className="absolute inset-0" role="img" aria-label="A token's liquidity drains away, and a payment lands each time it falls past one of five levels.">
       <canvas ref={canvas} className="absolute inset-0 h-full w-full" />
       <div aria-hidden="true">
         {STEPS.map((k, i) => {
           const hit = paid > i;
+          const from = CROSSES[i] * 100, to = 74 + i * 5.4;
           return (
             <div key={k} className="absolute inset-x-0" style={{ top: `${(1 - (1 - k / 100) * 0.86) * 100}%` }}>
-              <div className={`h-px transition-colors duration-300 ${hit ? "bg-gradient-to-l from-pay/70 via-pay/25 to-transparent" : "bg-text/5"}`} />
+              <motion.span className="absolute h-px origin-left bg-gradient-to-r from-pay/0 to-pay" style={{ left: `${from}%`, width: `${Math.max(0, to - from)}%` }} initial={false} animate={{ scaleX: hit ? 1 : 0, opacity: hit ? 1 : 0 }} transition={{ duration: reduce ? 0 : 0.5, ease: EASE }} />
+              <motion.span className="figure absolute grid h-5 w-5 place-items-center rounded-full bg-pay text-xs text-char shadow-[0_0_28px_rgb(var(--pay)/0.45)] sm:h-7 sm:w-7 sm:text-base" style={{ left: `${to}%`, x: "-50%" }} initial={false} animate={hit ? { opacity: 1, y: "-50%", scale: 1 } : { opacity: 0, y: "-190%", scale: 0.6 }} transition={reduce ? { duration: 0 } : hit ? { type: "spring", stiffness: 320, damping: 20, delay: 0.12 } : { duration: 0.4 }}>$</motion.span>
             </div>
           );
         })}
-        <div className="absolute right-5 top-28 flex w-[176px] flex-col gap-1.5 sm:right-8">
-          <p className="mb-1 text-right text-xs text-dim">Example: $2,000 covered</p>
-          <AnimatePresence>
-            {STEPS.slice(0, paid).map((k) => (
-              <motion.div key={k} layout initial={{ opacity: 0, x: 26, filter: "blur(6px)" }} animate={{ opacity: 1, x: 0, filter: "blur(0px)" }} exit={{ opacity: 0 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }} className="num flex items-center justify-between rounded-lg border border-pay/25 bg-ink/80 px-3 py-1.5 text-sm backdrop-blur-md">
-                <span className="text-dim">−{k}%</span><span className="text-pay">+$400</span>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </div>
       </div>
     </div>
   );
