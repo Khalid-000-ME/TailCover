@@ -43,6 +43,8 @@ You don't wait for expiry. When a reading crosses a step, a desk buys that part 
 
 ![A token's price and cover quote](docs/img/token.jpg)
 
+![Live markets for eight tokens](docs/img/markets.jpg)
+
 ## How it works
 
 ![Architecture](docs/architecture.svg)
@@ -122,7 +124,7 @@ That is enough to price tokens. `COINGECKO_API_KEY` is optional; without it, cal
 4. Set `DEMO_MODE=true` to allow replays.
 5. Run `npm run keeper` beside the app.
 
-The app and keeper share files in `data/`, so run them on one machine. Startup fails on any cluster but devnet.
+The app and keeper share files in `data/`, so run them on one machine. See [docs/deploy.md](docs/deploy.md) for a server. Startup fails on any cluster but devnet.
 
 | Command | |
 |---|---|
