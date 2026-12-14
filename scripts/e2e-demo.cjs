@@ -2,7 +2,7 @@
 /**
  * The whole product on devnet, once, printing every signature:
  *
- *   npm run e2e                 # about 10 minutes, about 0.2 devnet SOL
+ *   npm run e2e                 # about 10 minutes, about 0.2 devnet SOL, 0.14 of it for markets
  *   npm run e2e -- zk256 10     # which replay, and minutes until expiry
  *
  * Opens five markets, buys $100 of cover, replays a collapse, collects the
