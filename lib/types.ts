@@ -20,7 +20,7 @@ export type EpochStep = { k: StepK; market: string; yesMint: string; noMint: str
 export type EpochView = {
   epochId: string; mint: string; symbol: string; name?: string; imageUrl?: string | null; openedAt: string; expiresAt: string; L0: number;
   baselineReadingHash: string; steps: EpochStep[]; maxDrawdown: number; status: "open" | "settling" | "settled"; settledAt?: string;
-  demo?: { replay: string; cursor: number; playing: boolean; length: number };
+  demo?: { replay: string; cursor: number; playing: boolean; length: number; reconstructed?: boolean };
 };
 
 export type ReadingView = {

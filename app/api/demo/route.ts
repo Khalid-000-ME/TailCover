@@ -19,8 +19,8 @@ export const GET = () =>
     stepSeconds: CONFIG.demoStepSeconds,
     epoch: live() ?? demos()[0] ?? null,
     /* The recorded curve itself, so the page can show what will be replayed. */
-    replays: (listReplays() as { name: string; symbol: string; mint: string; label: string; readings: { takenAt: string; pools: { reserveUsd: number }[] }[] }[]).map((r) => ({
-      name: r.name, symbol: r.symbol, mint: r.mint, label: r.label,
+    replays: (listReplays() as { name: string; symbol: string; mint: string; label: string; reconstructed?: boolean; readings: { takenAt: string; pools: { reserveUsd: number }[] }[] }[]).map((r) => ({
+      name: r.name, symbol: r.symbol, mint: r.mint, label: r.label, reconstructed: Boolean(r.reconstructed),
       points: r.readings.map((x) => ({ takenAt: x.takenAt, totalReserveUsd: x.pools.reduce((s, p) => s + p.reserveUsd, 0) })),
     })),
     attribution: "Data by CoinGecko",
