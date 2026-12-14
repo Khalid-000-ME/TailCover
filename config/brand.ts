@@ -4,7 +4,7 @@ export const BRAND = {
   tagline: "Liquidity collapsed. You got paid.",
   summary:
     "Pay a small fee to cover a long-tail Solana token. If its liquidity collapses across all its pools, USDC lands in your wallet.",
-  repo: "https://github.com/Khalid-000-ME/tailcover",
+  repo: "https://github.com/Khalid-000-ME/gecko",
   coingecko: "https://www.coingecko.com/en/api",
 } as const;
 
