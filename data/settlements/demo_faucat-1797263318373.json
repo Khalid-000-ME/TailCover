@@ -1,0 +1,54 @@
+{
+  "body": {
+    "v": 1,
+    "epochId": "demo:faucat-1797263318373",
+    "mint": "AUNQGCVWy4kXuaYmrpx9qgNibc3Ze2fS5oPnUTQiDBEo",
+    "symbol": "FAUCAT",
+    "demo": true,
+    "openedAt": "2026-12-14T15:48:38.373Z",
+    "expiresAt": "2026-12-14T16:48:40.000Z",
+    "L0": 32361.29,
+    "baselineReadingHash": "69945b8609bfaf4e68f700bf9d888fc6f52647e9217d45591ccb14f533d455f9",
+    "maxDrawdown": 0,
+    "decidedBy": {
+      "takenAt": "2026-12-14T15:48:38.373Z",
+      "totalReserveUsd": 32361.29,
+      "canonicalHash": "69945b8609bfaf4e68f700bf9d888fc6f52647e9217d45591ccb14f533d455f9",
+      "memoTx": "3DzYcQLuCgsKMYsyJsGUEoA4qRqEWczx4w5Y9BBoEm7jRswCF4staNrEc6rZht679hjruY8t444zsBgqB7PXHURj"
+    },
+    "coverage": 1,
+    "outcomes": [
+      {
+        "k": 50,
+        "outcome": "NO",
+        "crossedAt": null
+      },
+      {
+        "k": 65,
+        "outcome": "NO",
+        "crossedAt": null
+      },
+      {
+        "k": 80,
+        "outcome": "NO",
+        "crossedAt": null
+      },
+      {
+        "k": 90,
+        "outcome": "NO",
+        "crossedAt": null
+      },
+      {
+        "k": 95,
+        "outcome": "NO",
+        "crossedAt": null
+      }
+    ],
+    "readingHashes": [
+      "69945b8609bfaf4e68f700bf9d888fc6f52647e9217d45591ccb14f533d455f9"
+    ]
+  },
+  "hash": "4e598217b4acbcd5e5afb34bf2cf34d3ca346e393cc959786c040c5150c4dde0",
+  "memoTx": "UVYWMsQke29YRw7RzFbCsysootynAP3sxWWW78vsUY8t57LDVFHnGExhgb7xgdeUhaWXKBKgviwKjL1iXSD5cEr",
+  "settledAt": "2026-12-14T20:09:52.375Z"
+}

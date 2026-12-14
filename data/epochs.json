@@ -188,7 +188,9 @@
         "noMint": "yPL4wYac96q2BzneRVBa6X3F9TxkUPRonHha2coE71G",
         "seedP": 0.4471,
         "createTx": "5bPKa3CusfgFAABRW6nDnFXrGiWUSnv2LE5wKFZg2RNqxKuq3WH1NGNNXJq2DePzPj2zfDd4gPjrLLJjTpBLxth9",
-        "crossedAt": "2026-12-14T07:38:32.200Z"
+        "crossedAt": "2026-12-14T07:38:32.200Z",
+        "resolved": "YES",
+        "resolveTx": "3s3JYmXGn8gDrG4UwZqpa3Wm5h7N8mv7ae7d1sew9veKyWsC66EAp3Wuy3AUqXsqumtAinr3SP8KHNSfoqL6JZHP"
       },
       {
         "k": 65,
@@ -197,7 +199,9 @@
         "noMint": "HK4CQBdtRwieR5JQDs2WvUKrtveMLvHqNEmYU1h42Y8p",
         "seedP": 0.3219,
         "createTx": "5o2UqjzbvCWBGpQWeeeLHfnabfn3xH9rBiEjTn7UxemWqoZYrn7NDPrDA8eFEeSdjZBAt3S8sw27rrUVYBKMDMg3",
-        "crossedAt": "2026-12-14T07:38:40.202Z"
+        "crossedAt": "2026-12-14T07:38:40.202Z",
+        "resolved": "YES",
+        "resolveTx": "3gPEKWDYYHv8CwtKxaeX9YYRhZFEmqw8hqcgnwMWA9W9hBUuRS545J1cF76xPmFGftGZ4vyFBLwbYtYyQ3f9VHPt"
       },
       {
         "k": 80,
@@ -205,7 +209,9 @@
         "yesMint": "GpiC7p1zfkh75bdTXtg7XY89Q1dxoveUY25jfGNWRVNw",
         "noMint": "D52WHecsjVqSzGwWifsUMUwvFLnjxWCmWrmRmaeLQXma",
         "seedP": 0.2325,
-        "createTx": "4nTgxgGACQScj3B1eAkp3kYGZonTbUoxmJEL2Sv36AU7cMRG1rVdNQkfCNSXXCZSwwr3pGpb6ad74AjQpM8A2XYm"
+        "createTx": "4nTgxgGACQScj3B1eAkp3kYGZonTbUoxmJEL2Sv36AU7cMRG1rVdNQkfCNSXXCZSwwr3pGpb6ad74AjQpM8A2XYm",
+        "resolved": "NO",
+        "resolveTx": "5v6YqLMiFgyvJVw8imGxhxFCEiCXeQtobMT6P5FFS3b9MB6cne8xsADMyA7HfT7BG18SkeWQdv2MFi5assfufGLu"
       },
       {
         "k": 90,
@@ -213,7 +219,9 @@
         "yesMint": "FCiXjwB1G17Rvm6UTGvLGJB8TGSahL7HyubY53QczZ81",
         "noMint": "D55hQZXBVMbG58jP13ozLKL7PjvLo2GQXXJFC75du1zL",
         "seedP": 0.1788,
-        "createTx": "5Am4yS1WGiW2Xp8mKBEkXVG9DZR11MzKGohsT2aVYsQ1G3TtbmcYS6V6mcX3MUXeRXAhNt3rDBpT6PCgWjRqWRvc"
+        "createTx": "5Am4yS1WGiW2Xp8mKBEkXVG9DZR11MzKGohsT2aVYsQ1G3TtbmcYS6V6mcX3MUXeRXAhNt3rDBpT6PCgWjRqWRvc",
+        "resolved": "NO",
+        "resolveTx": "4d5zgZVHygz75QELSwSLMMNQPD1QmoqSQHuH27FvEeBkZAkZxa25FfY3webLtp8jQSz2JrT6Fx8qAyssMMw71qAS"
       },
       {
         "k": 95,
@@ -221,7 +229,9 @@
         "yesMint": "BmZeWZgAGzNzaS7ArLk33AsxhmZXFBCwx8WMSYSUZrvW",
         "noMint": "HMjWo9pnuc5ipMy4CvPtXYD8BUrXbzHKupP1z7dkkRgT",
         "seedP": 0.1475,
-        "createTx": "oFFtf477LB4mu9US2yue8AsDtmvyiaZAZtqmggDpVyC1ywXCcfDL85b2mHSZNpzEkGZUsoCDivjFZDHHeB6r41f"
+        "createTx": "oFFtf477LB4mu9US2yue8AsDtmvyiaZAZtqmggDpVyC1ywXCcfDL85b2mHSZNpzEkGZUsoCDivjFZDHHeB6r41f",
+        "resolved": "NO",
+        "resolveTx": "493jFEuuZSZ4nNM918MZXKQLF6CNTgBZ5wkL8MvZdrT7hH3qw1FJ44yrnoZjwueWjWi8jwrLSCmLKvWvdFPHE9Rx"
       }
     ],
     "demo": {
@@ -232,7 +242,8 @@
       "reconstructed": true
     },
     "maxDrawdown": 0.7903019317215105,
-    "status": "open"
+    "status": "settled",
+    "settledAt": "2026-12-14T20:09:40.523Z"
   },
   {
     "epochId": "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump:2026-12-14",
@@ -295,7 +306,535 @@
         "createTx": "XH7mCgjUszVZFcJfBWr76WGhQnDESG9p4foJZQo2GHt6k3zohEP9AfbJXwm1mQMRP9V9tM1ak58cD8hnMxdn6hc"
       }
     ],
+    "maxDrawdown": 0.038045234962519964,
+    "status": "open"
+  },
+  {
+    "epochId": "demo:faucat-1797263318373",
+    "mint": "AUNQGCVWy4kXuaYmrpx9qgNibc3Ze2fS5oPnUTQiDBEo",
+    "symbol": "FAUCAT",
+    "openedAt": "2026-12-14T15:48:38.373Z",
+    "expiresAt": "2026-12-14T16:48:40.000Z",
+    "L0": 32361.29,
+    "baselineReadingHash": "69945b8609bfaf4e68f700bf9d888fc6f52647e9217d45591ccb14f533d455f9",
+    "features": {
+      "L0": 32361.287870390748,
+      "ageH": 6,
+      "nPools": 1,
+      "topShare": 1,
+      "vol": 0.2,
+      "turnover": 1,
+      "sellImb": 0
+    },
+    "steps": [
+      {
+        "k": 50,
+        "market": "gSZeeLAN8x1nkThVYqErf6UYA3aMFjwCUZPh7QioAVE",
+        "yesMint": "FMVrYZ15Kgz7mPnXbYNuxU3da4miSsSzRH2bhbS6eK24",
+        "noMint": "652PNfGAWdWSTkLzBQVLAtY2NEdG9JAwYRCoh4fpAAGP",
+        "seedP": 0.4471,
+        "createTx": "BmpX8Cu6e47ouRd17MwiUbgzpDmMVvsV2CYTEsq4zrFf86A5FKVENggPSPnZiLA7nuSGq1XK84ATK85hKFFMnGH",
+        "resolved": "NO",
+        "resolveTx": "KYrHVKiaGYwppyZZtYVrfSEr8zQaeBRpce6B6RKXo71HGdvap61VWgR3eUiHNgQVprkHi2bWLvucgvjU6BuZDvV"
+      },
+      {
+        "k": 65,
+        "market": "465yE8Yysa2hnUdhsp7gK4r9U6x23rBbeCgF4cC6JRUN",
+        "yesMint": "FUV5e7QtNoHMAW3euXyC9FAAbzTQRbfkMaWnNvQ7C7bn",
+        "noMint": "7ygszShn39thRHpFmdnqCjnZVhVibWYuNL5M2qZwPQZb",
+        "seedP": 0.3219,
+        "createTx": "5nhukeUdQZBWtG6Z9damoGve4Ls8Qbir5EFs6gJpJpC7Uc84sM9918BvgeVWdfmGHWqE9kqD77N8ygh7wzeQNzq6",
+        "resolved": "NO",
+        "resolveTx": "3ZhjLgtWgozcWWgqAsEpA4U9uyufFc58uQPDgV2vAAAG1mJKdvjQcY2NBt2a3VeN86zQeHs8sKsvZJLSbKZbewTi"
+      },
+      {
+        "k": 80,
+        "market": "AhQLbRXqTLgNShfuqK6dXJPb8NSUDL3po3MSZ3vLKH1s",
+        "yesMint": "HCuXPxZJwkJVER5zp3oz6H1aMiX1vuRBLqQH6zL8QbaL",
+        "noMint": "CjCaix4Fofbf9xpqHgteS81AsZE9146Pa7j7WAr3qVms",
+        "seedP": 0.2325,
+        "createTx": "3p4Q3a8HQW8buVfBnsQox2Wa4Kq67UmFoEfu6Ja5qT71WVks31YALQ6cStZVUE54ofRHjBgByKr8juNaDAX2RsUK",
+        "resolved": "NO",
+        "resolveTx": "XE9hvvpYW2ZmHyB3gT1zNw8TcgKtdUyH1aCMs3Dhz5qjC4Pyo3G7hfmqdCSJPZLGQhFhdu4h5BCGtdoDecMpAPD"
+      },
+      {
+        "k": 90,
+        "market": "FV9ubHujjwBdKVUeUov9eREYTdSBEPXZELhS45LVfx7S",
+        "yesMint": "D18tHr5PcS3P3fFPE6wsjHSqtbSDdLxyuCASssNuuR1S",
+        "noMint": "FDqRouUN4DhbU2umBWUUJn4kgunAoERwBFBZtEKNMrL6",
+        "seedP": 0.1788,
+        "createTx": "buSAPjWoTgfSGfpaAk7oBj64wWSfNr6znkWVmEcEUhpbbPWVRxv7jD8ciaHxBAc4CgiAoPNqjQAfpPhuXpEY36U",
+        "resolved": "NO",
+        "resolveTx": "5kzDKzx9VfLZQ79hALj28UTbM9L6ZGLea7BHg6YNfhaRvmiQQ2kzLtbczbdW7kosVzeJ9sQjVrXwVTFBLiPqz5PU"
+      },
+      {
+        "k": 95,
+        "market": "5j5ToAK4Jciz8bEj53qc81QmNAfreDczEhoHRzaWqga9",
+        "yesMint": "5bumXCGUongPekQJ6v1o3NgqP1Jz1m7sMZBgKg6NPCcf",
+        "noMint": "AG3c1puk3a1fdxt865mYMusDUJTMKK4hUAYE3kHHZSyU",
+        "seedP": 0.1475,
+        "createTx": "5BkcxxuEe6yEjXR2bBQ9LQ2rj3siktchYMK3eoYxGeKwA9rXZpvk7iouDtyeKEd6h6ovXmmRuu9Jzhm4LKseSQry",
+        "resolved": "NO",
+        "resolveTx": "2p7cyhXZJ4PdAFpJevRf2qD9Ka1Agy5A78YC2KmGBY7Aj5PtA6rKSTeX3mVA4GKGtBgtjYkSogBsxCscvoZ2kJg6"
+      }
+    ],
+    "demo": {
+      "replay": "faucat",
+      "cursor": 1,
+      "playing": false,
+      "length": 24,
+      "reconstructed": true
+    },
     "maxDrawdown": 0,
+    "status": "settled",
+    "settledAt": "2026-12-14T20:09:52.375Z"
+  },
+  {
+    "epochId": "7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump:2026-12-14",
+    "mint": "7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump",
+    "symbol": "TWO",
+    "name": "TwoStrangers",
+    "imageUrl": "https://coin-images.coingecko.com/coins/images/102180636/large/sje2wjw2pf30losm0bzis3h7mwup.?1796870949",
+    "openedAt": "2026-12-14T15:49:04.430Z",
+    "expiresAt": "2026-12-21T15:49:06.000Z",
+    "L0": 535567.76,
+    "baselineReadingHash": "9d2a0ad0a803c7dd402597fc7a05be2672c8cb08e0c3fa1f5c38c8b73eea2b99",
+    "features": {
+      "L0": 535567.76,
+      "ageH": 123.8298413888889,
+      "nPools": 31,
+      "topShare": 0.4673390544043398,
+      "turnover": 6.2217792115194195,
+      "vol": 0.21009962351240083,
+      "sellImb": 0.0010938568398458342
+    },
+    "steps": [
+      {
+        "k": 50,
+        "market": "HU3DN5jtJ9zA1LQbg1c3H8z2W1BoyzB5NySPR8Eo2G9C",
+        "yesMint": "BewCdKTkKyi4TMcncNRBtj1EJJXwuNnLb91K2SjPN62M",
+        "noMint": "AEZKuBcUHQykxPh7mEtM1CNDx4Qq3wLsmUVJkp1oDNsL",
+        "seedP": 0.0585,
+        "createTx": "XCTZJYNj8wXBtvgcrZz9Cui9wp2yDy9VYmVGweB3x2DwtnLYMYGkmtdqtB5Brt6A4yKrVDMX58UzSgygE7T7tHj"
+      },
+      {
+        "k": 65,
+        "market": "29FeppyJELyereQ8QCgzP1cApe8riQXTsjmfiwupFNaD",
+        "yesMint": "9bswXYRGc9mdDfHG5m4ZszKQijA5CZR23MmmGdbgrxAb",
+        "noMint": "8YsNCoxcca1JyGfe9dVxRPYcFoPK56hhNEJq1HEeuCZB",
+        "seedP": 0.0421,
+        "createTx": "3XE1tm7MWWrUyTGKL7XSFbb9i4rR6hafd5zgYHSeEFVTyy2ZaAwKGLfNK3hvmpyHbKJteVMxXG1GpZPm7y5CxZbB"
+      },
+      {
+        "k": 80,
+        "market": "E9cxbZHiUuVjJam3A8JCbUmNW6WkLStQxQAqUgJb4SMn",
+        "yesMint": "Fs73QHegFjKXbMsHbWmaHf59WJUokgYXDt2vE9ThTLCJ",
+        "noMint": "FQjjmhzzG2h3w7EcjMP5FtLaaFFsJcnjMhhNZN9ZdPai",
+        "seedP": 0.0304,
+        "createTx": "bQDxFcEqumAGissnnQejwyzBJ9wY4eEWu5mqwE2roTHR6Y4bLWtHwd9M5BGysFVhcQtcgETFdYDgvTc2YMabJsr"
+      },
+      {
+        "k": 90,
+        "market": "7zNQ2HNNNyKYaKmdFhim5YAVFFQoHQdoFf1DpKbx9Tbz",
+        "yesMint": "FANrPCsh4K8gLM3oxfy21Lmpitv5uuFfNibvpzR8Jki2",
+        "noMint": "DZBDpRWzdNai2GYN4Ng8UugHrxRJuXXdoH735WX86n1K",
+        "seedP": 0.0234,
+        "createTx": "4UcskW9UrNM4ktchW8MpunBdBDpUJx4AbfV8dWyrv3CnLekqtMsFQydQewhYpuXZAJjBPAQDbURTaux4NukcZSgU"
+      },
+      {
+        "k": 95,
+        "market": "5DcvTpV37Knq7SvWDbKiFuZts5Pmax7o8o8D9TDXJs5p",
+        "yesMint": "5gSnYZocdKbjibcFGfNqHwW4FkPm9pNLZJCtJ6vs9YS9",
+        "noMint": "5RWtt5QoUK9Zkk7jiHZcigqxVWV3VZ1kMp3FREPkto8Q",
+        "seedP": 0.0193,
+        "createTx": "5we87nYLZ7YfYoLMyRgTawENATo1Z2YR5uLBqNEucV8Lp3qiRk3MQscX9JommnXeyiFqN4iAzMkFFs2N2qdwUEjQ"
+      }
+    ],
+    "maxDrawdown": 0,
+    "status": "open"
+  },
+  {
+    "epochId": "2eqFvLZTCUNxNPSKVdcpjFPuudvP44fHSQVJHyVgETCH:2026-12-14",
+    "mint": "2eqFvLZTCUNxNPSKVdcpjFPuudvP44fHSQVJHyVgETCH",
+    "symbol": "BROK",
+    "name": "Brok",
+    "imageUrl": "https://assets.geckoterminal.com/1un1p70gbxi7mhjjnc4bl54q19v3",
+    "openedAt": "2026-12-14T20:08:13.877Z",
+    "expiresAt": "2026-12-21T20:08:15.000Z",
+    "L0": 205978.81,
+    "baselineReadingHash": "90476a4dbe9f7cf14d8bfd5a9bb7523d9b3782bc22ba796d1aae254b7774fc88",
+    "features": {
+      "L0": 205978.81,
+      "ageH": 59.997322777777775,
+      "nPools": 18,
+      "topShare": 0.44876026741587377,
+      "turnover": 33.24303113775531,
+      "vol": 0.4456306024706427,
+      "sellImb": 0.02915448117846942
+    },
+    "steps": [
+      {
+        "k": 50,
+        "market": "86499dH4FCWmCynRo9psNt5opsheFaeXHcMJrdhUM9Kz",
+        "yesMint": "mjgqNkvTB7pqJuRMcBGnDHHhrpArMMFUn8o2oLU2GFb",
+        "noMint": "Jtk2Q8vVfHt3mvG7CGvoWmVc5dRQN34MDUWZX3W1GxP",
+        "seedP": 0.224,
+        "createTx": "4LS6nA5tQa62MeBuwdWV3Nkm7SPdX9AmcAie7Ep6yfvLJjcjwtM7V1M6Y6CGqqkUxRaGWZ5aLj1kuh3grgWJX1qB"
+      },
+      {
+        "k": 65,
+        "market": "7M7xTqJoNMmYVkUNVCQdLMXLKWQ1nLBD51jzKX4xS9n",
+        "yesMint": "3CmM9scEHmiBESsDV6uzMZ1nCLCfF8waaQVffudQSjfB",
+        "noMint": "GyrogW2BApFD3V6F1DAdgWuvDUdjQoufWY138GnuhHTf",
+        "seedP": 0.1613,
+        "createTx": "5x2ucqW4K5oPzS2sqHuCv2J1zaTAvuK1pM7bvktcCenshxGUhDGJa6N8fBYQQztJ3ANQ8EfsazS4L8JkFY16wVac"
+      },
+      {
+        "k": 80,
+        "market": "AaZfrqhuJiVkrvvgoftjuNtik2JZCpTpca91XkW2CM6E",
+        "yesMint": "Dr5GiKuBC3UAcJ3tWsQrHXVVPJDqbN3ZkFKV8GYzsYMw",
+        "noMint": "9fX6hyxwLQzcGdW4oSPtVz8xuV2dWAAnKWKoEjtXhoB3",
+        "seedP": 0.1165,
+        "createTx": "4JaeWZsZdt4pNGuBQsKFaEDy7mF5uHUXBD49hCAdWP83kwjWTCYRm1sWJaWVvbbkrafe91Ypvb8b31egZfExq7ex"
+      },
+      {
+        "k": 90,
+        "market": "AUiUQGaPaoVfLm2jGeAh5U79duFbd4yGEjsuWnJUovb6",
+        "yesMint": "2XRH1y2CzvTA4uc98nwiCXnJafyNZP4DkP3RDp8gxBdf",
+        "noMint": "79pSnqURsu7dmx2Re6GNFXJfDAszoreec3L3Stnx3Vtv",
+        "seedP": 0.0896,
+        "createTx": "2Ro6FXCkYALBRruVCWma2bA6VxT8A4uXVJ74DgCdmStGEBD2XgKCaDYbNDj9K6uR7bNdQ5hM4A9RSZ5SXqDKPZGL"
+      },
+      {
+        "k": 95,
+        "market": "5YbqiRdEXKAEqagheyAHipaywrB6rgmEYmMKwtaqk5p8",
+        "yesMint": "9JrHZ1VvttcenZ3iDfXmVmMdG3FMp97A38JTkp7umGhf",
+        "noMint": "3TPe3UFuMAPGbJmtv8kJ6mjjJMeH2Ns4ZnZuG6tewFoo",
+        "seedP": 0.0739,
+        "createTx": "3exok2gkZ9T23TRDAr3XqAJmoUqwz7bh5FJYBTn4MdESiWjaBoZLGYy2uLLwKztxAG3yxguExShztNqeo8VaBrQC"
+      }
+    ],
+    "maxDrawdown": 0.0006065186996662424,
+    "status": "open"
+  },
+  {
+    "epochId": "DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump:2026-12-14",
+    "mint": "DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump",
+    "symbol": "Punch",
+    "name": "パンチ",
+    "imageUrl": "https://assets.geckoterminal.com/834f02oc36g77fm2xe9m3ges9tni",
+    "openedAt": "2026-12-14T20:08:27.832Z",
+    "expiresAt": "2026-12-21T20:08:29.000Z",
+    "L0": 43047.27,
+    "baselineReadingHash": "108d2acefaaf0632c96d8a9fc3c722c02e44e0d788ed7410fcfbbf0cd761f89f",
+    "features": {
+      "L0": 43047.27,
+      "ageH": 82.65307,
+      "nPools": 8,
+      "topShare": 0.7075099697434233,
+      "turnover": 11.9306624506625,
+      "vol": 0.27962079132308,
+      "sellImb": 0.11893927289189937
+    },
+    "steps": [
+      {
+        "k": 50,
+        "market": "CizNNns2z6urcsMxNdgGdJG8mYX4AEftLHeF8YFBdZcp",
+        "yesMint": "BvvsxXj49cfFyRgKzRa9GH5KEwqixULBjZh7Bc6sQdw2",
+        "noMint": "8wzJacvjpawy48RYVf6gf4Q39acQVxk2FPv4aRATeV8c",
+        "seedP": 0.2257,
+        "createTx": "CDTCmBhTEufEtWYbEt4zMhnKZggjJ969Amn8Hsm1D4S9GsR5eZzXqyHkaQc8gyzYwpsBrxcvqedpmQPVuonR3Lh"
+      },
+      {
+        "k": 65,
+        "market": "5REPT8BiKXiECkUbkvkcvVRsHc6ZbPJ9bTe4vhoMaZXT",
+        "yesMint": "AigVq8HjeJpEkZdNS5RUvW3hV7QScKBVe7Hu7XomnuF1",
+        "noMint": "E7qcdzaEa3h2eiZkXVZPBFro6MBaDaQ1z6R1nLYQcHDb",
+        "seedP": 0.1625,
+        "createTx": "2XcF797Yrb29YMQCZMNuqmb5hiTgaMMy7x4DujP5WPtfoyWXVCm1SDJroUxvonnobXjtwHeZCgbcDdodqZmP5PZo"
+      },
+      {
+        "k": 80,
+        "market": "2weFFbsVEYQHSa15PUBLGPc5CjcguhBLNLYMTcZW6Z6Q",
+        "yesMint": "CgNZVGEyR8K5CqfQstkmfTkqYudVzkGyViVfRLn1wuMS",
+        "noMint": "A6LLLpSCRqa7AuPtzpE9J8XYVWjvRTN6PVN4m6ZFiUZa",
+        "seedP": 0.1174,
+        "createTx": "5byFtJy7thvNWuWVP7NfhovX5aJXSRRFRYcLwvXwuPwZ61gTXd6TCizr22P5Qw6FMwmWB6okKMsGoGksZ6Av1vG1"
+      },
+      {
+        "k": 90,
+        "market": "EZ6v2ZNp4pSxU5cJKrE55CQ3d7JYtt5uDANJEns6XSyu",
+        "yesMint": "9myPxg5Zcss3koYFWhK9fAPZnqYN38a1kKC3i1N9yd8G",
+        "noMint": "DgRMcAiGvNAipez4uDdikaN26RcFFubx3TcWt6nGerBk",
+        "seedP": 0.0903,
+        "createTx": "fAcrLD8WPMQbS959DSk8WtmWavD2xSnEFEubdWqLNWJzAX9XaoKT7MktjNMYkzZgodoaNcMQDFoMSzRZwpqeeU7"
+      },
+      {
+        "k": 95,
+        "market": "AN39TquNqgmj51rDWzsWW9VTjuxHUd5Y3DfaWeGfDwFJ",
+        "yesMint": "C98UfunBMK48ctZmuG9n52W9A5SfsU6rBTd6zsVUT8EV",
+        "noMint": "5U296o7MwL3q5FKeyeDS4KuK3rbZM6qkPrh6cgnhmnkj",
+        "seedP": 0.0745,
+        "createTx": "5PvKnQT44ir468q131QEqvisX57EqS1ip7poXE7PYPVMzoURxoD4H433LbsPgrw9tyyu6vAqT9gXr6qe8WWyNMok"
+      }
+    ],
+    "maxDrawdown": 0.008088085492994097,
+    "status": "open"
+  },
+  {
+    "epochId": "6rSz9pv4bBiNKu8vp6o53SLH6mcLkNhoTHUgVHrZpump:2026-12-14",
+    "mint": "6rSz9pv4bBiNKu8vp6o53SLH6mcLkNhoTHUgVHrZpump",
+    "symbol": "BRUME",
+    "name": "Brume",
+    "imageUrl": "https://assets.geckoterminal.com/cp1ojx0phoaey96u8nvftnnmn9iv",
+    "openedAt": "2026-12-14T20:08:45.053Z",
+    "expiresAt": "2026-12-21T20:08:46.000Z",
+    "L0": 16069.6,
+    "baselineReadingHash": "02bf2b7e092060b5ace0284571ed169bc410ce6eb9804cdbca4016d58b237859",
+    "features": {
+      "L0": 16069.6,
+      "ageH": 33.14427305555556,
+      "nPools": 7,
+      "topShare": 0.5193862150669166,
+      "turnover": 7.274720245383863,
+      "vol": 0.33101645328845936,
+      "sellImb": 0.1296364234512204
+    },
+    "steps": [
+      {
+        "k": 50,
+        "market": "CasyxaKvZHUvZXYEaiozR87Nea7wc6HejobgZ1d39U4o",
+        "yesMint": "941zZwcBp6CBvaEtgm3CZDXgyhBs2d7NkifTjCSomhsD",
+        "noMint": "VYtXKyfvafgxbpuc8V7PMAubQdsXBH2KHEXDZUL2u9Q",
+        "seedP": 0.3435,
+        "createTx": "qpgLFHzfrj7bcPBEGcp52xbFaBnf5n5xoWUJun7hfgLH3MnUW5svzT8d5BmSzMxF3kFRkbEwhkqyR95kK8AniUu"
+      },
+      {
+        "k": 65,
+        "market": "HwzC3MNDgLpgs4UTXCAdsP5RMjTRVbSbEeY3wBfHH7kY",
+        "yesMint": "DqjTpShfaPSpT4Ake9oPg9iYNeCLf8GcdxSdQNHPL3Xz",
+        "noMint": "5JpkGsMr73JnHoZhHsFNfGYjRumn6w4zhSg2M7uo8m77",
+        "seedP": 0.2473,
+        "createTx": "46JfHHQiLHJEG1MoJFUDd93L5r27Xzjmd29MRq7whZbNFTnNUEsZJXWiNXhiJk7gzpcaTNtmsNjZ9yiobz9hf1s3"
+      },
+      {
+        "k": 80,
+        "market": "GE8tWnMMQ3S3raicriwnNe9fLLgFWEK6aFAv7MdQY7sF",
+        "yesMint": "5mHzCPco1o3Jg5BszX41YhboeKmY6Lg35ARiZ7M9D2cj",
+        "noMint": "57YBzmr1QnM6PVQ4coJjaUm9wH1io3wfkbd7afGcqhgD",
+        "seedP": 0.1786,
+        "createTx": "4BqqUQn6FPAEZAAeS63pzyCfY5wWmegDrdoFaWpqqBavagsLDqtZywNoXdeX8aZFeHYWs5DARsPgo2q3qj3sp6mh"
+      },
+      {
+        "k": 90,
+        "market": "4rPW3sK81R2J2WpbDNRRVKxhRhJhomziF2xRfqRo2WzS",
+        "yesMint": "DSevSZSgT4USkSYUJqtEcHWMrb5GqXcB83toi8ryLvUn",
+        "noMint": "B2iDUth7iz3kM4cU4QVG8hHtG3KZ5zzh1mhkTiuNu32T",
+        "seedP": 0.1374,
+        "createTx": "5SM8roAPsGSfkxHrABE5uT8UeBDkwj4XPxz2qWFDc22obCNyZ9K4Lx9sVZd6qWyEtib2uiS14cfEanrAL98YsTWk"
+      },
+      {
+        "k": 95,
+        "market": "DC5c4Nbei7wRQuTz4UATLB7qyV6Ke21D1noguQgiQHLA",
+        "yesMint": "8zE4n3VtKNCGKAMc4FLsQm8miV6G7ezWAD99J5rZkoxx",
+        "noMint": "6whz4h5GpbGNwYLbzXUQE4FQxQ3BjAjtDdskrJ2ijrY",
+        "seedP": 0.1134,
+        "createTx": "2zY3MFnGaMiGKTrtttLFWswgbMRp66L3bNtEh95ko4L9TVfnFGkYdiyLSj6b9BpUJG2GnJHGaL5Rby4XczGddUnF"
+      }
+    ],
+    "maxDrawdown": 0,
+    "status": "open"
+  },
+  {
+    "epochId": "5yRkPBvmENw8xZ8ckW2PhTsc4i9PDq1Qn9cwMJksETCH:2026-12-14",
+    "mint": "5yRkPBvmENw8xZ8ckW2PhTsc4i9PDq1Qn9cwMJksETCH",
+    "symbol": "ORDILINK",
+    "name": "OrdiLink",
+    "imageUrl": "https://coin-images.coingecko.com/coins/images/102180672/large/7zzq0ximnbj8ibhcluz888m93lv2.?1797252817",
+    "openedAt": "2026-12-14T20:08:58.986Z",
+    "expiresAt": "2026-12-21T20:09:00.000Z",
+    "L0": 31488.17,
+    "baselineReadingHash": "4a160c074820d7befbe76d1981f3610b7c33cd0c2a7ca19c56c675b142abc5c1",
+    "features": {
+      "L0": 31488.17,
+      "ageH": 81.39408361111111,
+      "nPools": 5,
+      "topShare": 0.8385926247284449,
+      "turnover": 35.357675919323505,
+      "vol": 0.41143925266734444,
+      "sellImb": 0.03643891668064182
+    },
+    "steps": [
+      {
+        "k": 50,
+        "market": "7fNjxiJDZkwLaP3efpMb4kFUAFnDw35zwDh9G4ZSRCSP",
+        "yesMint": "H2F45sd7P6vMCMRiHhZwtKuNrRbGDa6Fgx9XpseoS2vj",
+        "noMint": "H27PZSXcm35M7yniuP2Hn4tQsrr6GQ8YmsU4fuL3bKY1",
+        "seedP": 0.4541,
+        "createTx": "62SYdso4LtKLRfKM4fpK5VJhp6UBYi4WYd6XBDqgXU2xPGBSZgfncatEMzBe7JtSWMZLYMvKmrpskwW3D5csKYXG"
+      },
+      {
+        "k": 65,
+        "market": "DYuvfSrpfmCeuyGvKVu3aMnRzHE4gAyRgp7XfqDyX6r9",
+        "yesMint": "i9knwcGBE3C3gH2Hpu7KQA4VDwA1o2cZQ1XQYaD9oWW",
+        "noMint": "DBG93UP3qrDWLLroAtg7ywYbPPh13BcVhpM2MpcrRPpf",
+        "seedP": 0.327,
+        "createTx": "3wmYni9n9P6gnposxb9wyC8FbGeJxzVEwfoTKdwex9v418ZCBcnSQBijGSDYfWXDzKRmxno92r79BXWpUbVMd2Gb"
+      },
+      {
+        "k": 80,
+        "market": "6SDdy9NrqbitssJyyPRDs2QZtebWj63Ve5Vp5vGBVQas",
+        "yesMint": "2YREHRHstQJnbRiJJH51Ra8SFPfPFCx4zvKM3qrjmBKB",
+        "noMint": "2aRzcedd8KsyV2kUW6LR9Vm8cBxhXcF2r9rMsPtcNq6Q",
+        "seedP": 0.2362,
+        "createTx": "ZpVR64VD9VjAQxnU7e4rjC7cv3vNwyG62bZJrDC2ju7dAniYVCcS3V4tDCSMSXsZoGFTwJGXwmfSrtrKy2C9afy"
+      },
+      {
+        "k": 90,
+        "market": "4RLMLNHwJMCJ49hCpnpBmxxUjAirGFnJoTbmTdu4acxv",
+        "yesMint": "HjpEoFghkinTHXeVJwWD2z7FPH1yJBRrpCpPqzPTouZC",
+        "noMint": "E9xTMDju1eW2kE7h2Usi5EZzGfzxsqcSMgpYs1geGymH",
+        "seedP": 0.1817,
+        "createTx": "5srCdcqSaKa5XGGR1CBYJGXt9zQDJzsU9GeNdrpLB7RnHzeBhLHLeMPA5xYNeCthSDVTKgsTkLEnTwtATN6kpXZh"
+      },
+      {
+        "k": 95,
+        "market": "CrZroWrPaQH7dVrBnTEHKuTWE2hrMnbVstgxVout5SRa",
+        "yesMint": "D3gSC3tV5qSgVc3gscWkD62adZSsoNr4fn1TAAH2R7HT",
+        "noMint": "2kbMZTJbSpk3PxFpzUKMxVf3Z7Kfkoahi3KLnjuKoFTD",
+        "seedP": 0.1499,
+        "createTx": "5GETLyMeuX49Mnkvt6t2UAjXCETRf2Mz1Y3cmyekB4ETNRm9q1Qrz9XKo5YafUxtEDTRSrfk22W9GiRXVa4rDutM"
+      }
+    ],
+    "maxDrawdown": 0,
+    "status": "open"
+  },
+  {
+    "epochId": "CEiGQGYpAtgP6X6RSusNg17UBEAYgWBnzsNegLyTETCH:2026-12-14",
+    "mint": "CEiGQGYpAtgP6X6RSusNg17UBEAYgWBnzsNegLyTETCH",
+    "symbol": "LAURA",
+    "name": "Laura Sats",
+    "imageUrl": "https://coin-images.coingecko.com/coins/images/102180589/large/vgzo4jj1003zrnljxak69h49ihm1.?1796780658",
+    "openedAt": "2026-12-14T20:09:12.824Z",
+    "expiresAt": "2026-12-21T20:09:14.000Z",
+    "L0": 109622.91,
+    "baselineReadingHash": "7fefdc5311f86baada1399501d8ef705d213a0ad6ac915b9c3b58f9a4ee61d4a",
+    "features": {
+      "L0": 109622.91,
+      "ageH": 217.99365,
+      "nPools": 11,
+      "topShare": 0.6077695244102389,
+      "turnover": 3.6793328639331295,
+      "vol": 0.12824318058887166,
+      "sellImb": -0.08267534476277254
+    },
+    "steps": [
+      {
+        "k": 50,
+        "market": "4ZG5W9jgwivafan9DQTStL5vcwG4pHB6TgLoiKjFMUZ5",
+        "yesMint": "77epsg1SDMXUi5BhGNxQ9mrthZDuih3bS9GafnL6wSWC",
+        "noMint": "GE99o3wkxXVLMVejn3N7ns2UYM54WUrwGBpP6FAAV2xe",
+        "seedP": 0.053,
+        "createTx": "5H5XZuBuA8ypVg9Eeufu2UmNhXHUd18PDbGdfTvycpuowbFRweP8fiCeMhqBbUbHRdi6r2RRDvmgCtLyUnj3ZJoX"
+      },
+      {
+        "k": 65,
+        "market": "5oStmt7ttAzeCjCUJxUxeNPaKqjy898FDwSgfUoTZCxY",
+        "yesMint": "7NW5m5je4wfLbk6ATSh5Qphkqx1qgmfNqBdsuNwa76As",
+        "noMint": "5LoYdF3osan1PqVHt8munCaX8kiXW1nN2ELFLxvnhFbw",
+        "seedP": 0.0381,
+        "createTx": "2xNjNhFXydtL1ebtFD8YQJU4gJjmu9ZcXEqDYG6ekoKj5XJuysiZMtRXoSd5h6oeqtu1D1dgB2x8RhNkBo9HzW3L"
+      },
+      {
+        "k": 80,
+        "market": "FLcXr1DNyPzuPKwwrCw67mHVyw8p9V5NuG2sXYqTnKib",
+        "yesMint": "2aENS5zGyWngDUbAJzFrbMzQxgvWEBEUx3MrFWJecbm8",
+        "noMint": "3w2XXNT3ZiDynkfN8rT6GeqUrjshqiguT5fZVif3SfvJ",
+        "seedP": 0.0275,
+        "createTx": "5RRLvkPiCrPBdjHQVcSpj3giXMd55AuHMCDNot76bLMMxNM1R9XHaFx13cxgzr2icxe38EBr4SGXzmX58Pjej4GF"
+      },
+      {
+        "k": 90,
+        "market": "6S4rcCeRVkVKRp6co6Zy8km5iDbFqJS47Pq5W7dQfSiw",
+        "yesMint": "8hPGMRSCK4yR3yjRXF5oyajMYunTruCF4XKSsmF5HqiD",
+        "noMint": "7BjWQvfQEyFrH8G3QK1HU8QdwEg7cqTmb3uXD2op8mS3",
+        "seedP": 0.0212,
+        "createTx": "5NfRxUv6u3onoYc6QYcUUmrrhnJYbJ2Zt8LP62ZwR1ovqkSaVRcqPdGNMeEPchLfjPYfSGmk9CwsWmafbJ2C4Wbv"
+      },
+      {
+        "k": 95,
+        "market": "HDZX8G55AMZgHjkSqz5XjUEKSQX5ZFFvr3kUBGUa28zF",
+        "yesMint": "6K9qdh3NRrRifj9nPm8ALWokCZCYcUL2gpUSXnEfxKYV",
+        "noMint": "96u2cLv5RAh51GqUJryzhdroPr6LdzaqYP9v17NK5gXg",
+        "seedP": 0.0175,
+        "createTx": "5SQSAu1rBiWFu24hPLHXBnSSQwEgvg1Mkqdh9TvhqaVyi7tMg3kFfZjwfgck5zCFtEJnP9m2bCYXouynUxtutBrt"
+      }
+    ],
+    "maxDrawdown": 0.00045729492128971944,
+    "status": "open"
+  },
+  {
+    "epochId": "5Bca3oUBDCawrf5WCShW25d2jLJ6hVLXXTn9kpLspump:2026-12-14",
+    "mint": "5Bca3oUBDCawrf5WCShW25d2jLJ6hVLXXTn9kpLspump",
+    "symbol": "WEIRDCORE",
+    "name": "WEIRDCORE",
+    "imageUrl": "https://coin-images.coingecko.com/coins/images/102180526/large/cq73nwe54xsuovdfxa27yzy4pmnd.?1796263707",
+    "openedAt": "2026-12-14T20:09:27.192Z",
+    "expiresAt": "2026-12-21T20:09:28.000Z",
+    "L0": 32204.55,
+    "baselineReadingHash": "b39cea9729ca778fd31ec9fb1dd491cd013be471b3b9638b8cf415ec8978138b",
+    "features": {
+      "L0": 32204.55,
+      "ageH": 326.14150722222223,
+      "nPools": 6,
+      "topShare": 0.7927420998490645,
+      "turnover": 1.5060958015251176,
+      "vol": 0.06656785332105121,
+      "sellImb": -0.03853021557943328
+    },
+    "steps": [
+      {
+        "k": 50,
+        "market": "AMrtibHLWNHeDyZ2ywoVAakYAwRsmCnFewpYhLtat9ia",
+        "yesMint": "8tDjPNo5Lie2D4SHaehAwPEMYMd7y9fctFxo4tNWA1Ct",
+        "noMint": "6WhSwH7Pc6k7dMwtTokVmd6NNaMY8WRP7epbjBLV1rFE",
+        "seedP": 0.0815,
+        "createTx": "Zc88aDqTD2GTKWHk1npGFe2m9Ex2w16wJ3t1SZP6qeeYLhFwGyDEiUTWV1YT1jQpwSwHhsidNCA8Qof754F56um"
+      },
+      {
+        "k": 65,
+        "market": "GBP9TL1uHjpihnQa1mAuG5AQuowJ3EDjDWr4AioJo7gE",
+        "yesMint": "8uQXxz7t1VjpEZmk3xiUfHfDTzrftQeGfwnFPoTX3dfc",
+        "noMint": "4F1RBBKAHBVmR4pjc6oCpEZjeSYmjgQs4uHMpd4GtFGv",
+        "seedP": 0.0587,
+        "createTx": "4uF2aurNKX6XbKjQ8M8AmaGB9pw9UNrrdJt1XEfwnB9rSuRMr7F6x6bFtWsWcJhYtuPXx1VCGSGhpWY1ZGf4oBfh"
+      },
+      {
+        "k": 80,
+        "market": "GqVJmGADgBxXgBv5JdK38VqmK3t2eAg8QkqNuJrpDB1D",
+        "yesMint": "UrRQU8t5rCohCuFt8gZXvgXJiqYXy7CDx2vcnVgoSyS",
+        "noMint": "NJniqjtwySR64reysWy3J2mZY3VzXcYte18vUy4FAFJ",
+        "seedP": 0.0424,
+        "createTx": "4mzAyrmaneLBPfUixaJeie6si1NiRXCBCdaPWoYUMcEYewmwYLHn7Jsttmu9a48RA5ZiHHcmPdVrKUXXjUgLRfMQ"
+      },
+      {
+        "k": 90,
+        "market": "EVVm5h4c6q6BkuT8oASeELYJfocJXLJsDiCRcKw5DQEZ",
+        "yesMint": "JE4u85RRpDq741ESRPL9YQtdtrhU354ahrqcAoo5WKSD",
+        "noMint": "9sDEzbCgCtfrncm9NBCBeEYMi1nzQTo33ra2RknmpoqD",
+        "seedP": 0.0326,
+        "createTx": "zkJ14wihmhA1U5rLC8MHc6bEJWxfbJeVQMWRaWadwBdjHqG4Nc45anfaHkgLoskUTRKMkHZWaHUhhA3qYE8t98G"
+      },
+      {
+        "k": 95,
+        "market": "AyUjfftLQJeCVcgUy6YtAxSN3FK4e7PKGEHU2WgFDMNP",
+        "yesMint": "6TVhCCEkKw9z7bZ9Z4wQg3yvrUL46gN9obeVmHV9MFC6",
+        "noMint": "BJJVyKvPpJhKcv3B4gCDQS9XGfVxdmi7yPn9UiLQkG6w",
+        "seedP": 0.0269,
+        "createTx": "38huFcNhMhuHNAsMe65eLUGYGWGEvzrLBB54b8a6VVaahQ7grC4C8eBmxVoGSNy3mQP91GwsY6jwCVAbGh8VhkYU"
+      }
+    ],
+    "maxDrawdown": 0.0023201690444362676,
     "status": "open"
   }
 ]
