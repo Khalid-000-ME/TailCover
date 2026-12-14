@@ -1,0 +1,50 @@
+[
+  {
+    "mint": "AejoXuZM4ATs1bv2wk8iKiBUKNoBnxnnS4bzUDPxpump",
+    "symbol": "CONCENTRIC",
+    "name": "Concentric",
+    "imageUrl": "https://assets.geckoterminal.com/rt2hls0v9618ogo467qi7n7w3j40"
+  },
+  {
+    "mint": "6rSz9pv4bBiNKu8vp6o53SLH6mcLkNhoTHUgVHrZpump",
+    "symbol": "BRUME",
+    "name": "Brume",
+    "imageUrl": "https://assets.geckoterminal.com/cp1ojx0phoaey96u8nvftnnmn9iv"
+  },
+  {
+    "mint": "2eqFvLZTCUNxNPSKVdcpjFPuudvP44fHSQVJHyVgETCH",
+    "symbol": "BROK",
+    "name": "Brok",
+    "imageUrl": "https://assets.geckoterminal.com/1un1p70gbxi7mhjjnc4bl54q19v3"
+  },
+  {
+    "mint": "DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump",
+    "symbol": "Punch",
+    "name": "パンチ",
+    "imageUrl": "https://assets.geckoterminal.com/834f02oc36g77fm2xe9m3ges9tni"
+  },
+  {
+    "mint": "AUNQGCVWy4kXuaYmrpx9qgNibc3Ze2fS5oPnUTQiDBEo",
+    "symbol": "FAUCAT",
+    "name": "Faucat",
+    "imageUrl": "https://assets.geckoterminal.com/qnuwwywfon3n8go7g6ox37kjf1xj"
+  },
+  {
+    "mint": "GfU6MjnZagCCbfiaFbnAvVpC92D4rQntt6hHGTLypump",
+    "symbol": "ZK256",
+    "name": "Oldest AI Agent",
+    "imageUrl": "https://assets.geckoterminal.com/t7yftygmwkbiatl21rywbxj44f0x"
+  },
+  {
+    "mint": "7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump",
+    "symbol": "TWO",
+    "name": "TwoStrangers",
+    "imageUrl": "https://coin-images.coingecko.com/coins/images/102180636/large/sje2wjw2pf30losm0bzis3h7mwup.?1796870949"
+  },
+  {
+    "mint": "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump",
+    "symbol": "JOB",
+    "name": "DogWifJob",
+    "imageUrl": "https://coin-images.coingecko.com/coins/images/102179816/large/dogwifjob.jpg?1793164905"
+  }
+]
