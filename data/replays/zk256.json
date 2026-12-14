@@ -1,0 +1,306 @@
+{
+  "name": "zk256",
+  "mint": "GfU6MjnZagCCbfiaFbnAvVpC92D4rQntt6hHGTLypump",
+  "symbol": "ZK256",
+  "reconstructed": true,
+  "label": "Reconstructed from CoinGecko price history, 2026-12-13 08:00 to 2026-12-14 04:15 UTC",
+  "features": {
+    "L0": 33098.81431542717,
+    "ageH": 6,
+    "nPools": 1,
+    "topShare": 1,
+    "vol": 0.2,
+    "turnover": 1,
+    "sellImb": 0
+  },
+  "readings": [
+    {
+      "takenAt": "2026-12-13T08:00:00.000Z",
+      "pageCount": 1,
+      "rawHash": "f6640aa65bd19b8b6d2771b1ed00aba1d6ed6e545538dbb90f979160e51a6297",
+      "pools": [
+        {
+          "address": "5GrAJNKmA76uMqZJw1Sw8LAQ9T6h5pjJABCGYe6Jsvtc",
+          "dex": "pumpswap",
+          "reserveUsd": 33098.81
+        }
+      ]
+    },
+    {
+      "takenAt": "2026-12-13T09:00:00.000Z",
+      "pageCount": 1,
+      "rawHash": "f6640aa65bd19b8b6d2771b1ed00aba1d6ed6e545538dbb90f979160e51a6297",
+      "pools": [
+        {
+          "address": "5GrAJNKmA76uMqZJw1Sw8LAQ9T6h5pjJABCGYe6Jsvtc",
+          "dex": "pumpswap",
+          "reserveUsd": 28355.58
+        }
+      ]
+    },
+    {
+      "takenAt": "2026-12-13T09:45:00.000Z",
+      "pageCount": 1,
+      "rawHash": "f6640aa65bd19b8b6d2771b1ed00aba1d6ed6e545538dbb90f979160e51a6297",
+      "pools": [
+        {
+          "address": "5GrAJNKmA76uMqZJw1Sw8LAQ9T6h5pjJABCGYe6Jsvtc",
+          "dex": "pumpswap",
+          "reserveUsd": 18916.04
+        }
+      ]
+    },
+    {
+      "takenAt": "2026-12-13T10:45:00.000Z",
+      "pageCount": 1,
+      "rawHash": "f6640aa65bd19b8b6d2771b1ed00aba1d6ed6e545538dbb90f979160e51a6297",
+      "pools": [
+        {
+          "address": "5GrAJNKmA76uMqZJw1Sw8LAQ9T6h5pjJABCGYe6Jsvtc",
+          "dex": "pumpswap",
+          "reserveUsd": 16841.31
+        }
+      ]
+    },
+    {
+      "takenAt": "2026-12-13T11:30:00.000Z",
+      "pageCount": 1,
+      "rawHash": "f6640aa65bd19b8b6d2771b1ed00aba1d6ed6e545538dbb90f979160e51a6297",
+      "pools": [
+        {
+          "address": "5GrAJNKmA76uMqZJw1Sw8LAQ9T6h5pjJABCGYe6Jsvtc",
+          "dex": "pumpswap",
+          "reserveUsd": 13875.94
+        }
+      ]
+    },
+    {
+      "takenAt": "2026-12-13T12:30:00.000Z",
+      "pageCount": 1,
+      "rawHash": "f6640aa65bd19b8b6d2771b1ed00aba1d6ed6e545538dbb90f979160e51a6297",
+      "pools": [
+        {
+          "address": "5GrAJNKmA76uMqZJw1Sw8LAQ9T6h5pjJABCGYe6Jsvtc",
+          "dex": "pumpswap",
+          "reserveUsd": 13964.45
+        }
+      ]
+    },
+    {
+      "takenAt": "2026-12-13T13:15:00.000Z",
+      "pageCount": 1,
+      "rawHash": "f6640aa65bd19b8b6d2771b1ed00aba1d6ed6e545538dbb90f979160e51a6297",
+      "pools": [
+        {
+          "address": "5GrAJNKmA76uMqZJw1Sw8LAQ9T6h5pjJABCGYe6Jsvtc",
+          "dex": "pumpswap",
+          "reserveUsd": 11538.53
+        }
+      ]
+    },
+    {
+      "takenAt": "2026-12-13T14:15:00.000Z",
+      "pageCount": 1,
+      "rawHash": "f6640aa65bd19b8b6d2771b1ed00aba1d6ed6e545538dbb90f979160e51a6297",
+      "pools": [
+        {
+          "address": "5GrAJNKmA76uMqZJw1Sw8LAQ9T6h5pjJABCGYe6Jsvtc",
+          "dex": "pumpswap",
+          "reserveUsd": 12466.57
+        }
+      ]
+    },
+    {
+      "takenAt": "2026-12-13T15:00:00.000Z",
+      "pageCount": 1,
+      "rawHash": "f6640aa65bd19b8b6d2771b1ed00aba1d6ed6e545538dbb90f979160e51a6297",
+      "pools": [
+        {
+          "address": "5GrAJNKmA76uMqZJw1Sw8LAQ9T6h5pjJABCGYe6Jsvtc",
+          "dex": "pumpswap",
+          "reserveUsd": 10951.45
+        }
+      ]
+    },
+    {
+      "takenAt": "2026-12-13T16:00:00.000Z",
+      "pageCount": 1,
+      "rawHash": "f6640aa65bd19b8b6d2771b1ed00aba1d6ed6e545538dbb90f979160e51a6297",
+      "pools": [
+        {
+          "address": "5GrAJNKmA76uMqZJw1Sw8LAQ9T6h5pjJABCGYe6Jsvtc",
+          "dex": "pumpswap",
+          "reserveUsd": 11288.92
+        }
+      ]
+    },
+    {
+      "takenAt": "2026-12-13T16:45:00.000Z",
+      "pageCount": 1,
+      "rawHash": "f6640aa65bd19b8b6d2771b1ed00aba1d6ed6e545538dbb90f979160e51a6297",
+      "pools": [
+        {
+          "address": "5GrAJNKmA76uMqZJw1Sw8LAQ9T6h5pjJABCGYe6Jsvtc",
+          "dex": "pumpswap",
+          "reserveUsd": 11623.58
+        }
+      ]
+    },
+    {
+      "takenAt": "2026-12-13T17:45:00.000Z",
+      "pageCount": 1,
+      "rawHash": "f6640aa65bd19b8b6d2771b1ed00aba1d6ed6e545538dbb90f979160e51a6297",
+      "pools": [
+        {
+          "address": "5GrAJNKmA76uMqZJw1Sw8LAQ9T6h5pjJABCGYe6Jsvtc",
+          "dex": "pumpswap",
+          "reserveUsd": 13353.56
+        }
+      ]
+    },
+    {
+      "takenAt": "2026-12-13T18:30:00.000Z",
+      "pageCount": 1,
+      "rawHash": "f6640aa65bd19b8b6d2771b1ed00aba1d6ed6e545538dbb90f979160e51a6297",
+      "pools": [
+        {
+          "address": "5GrAJNKmA76uMqZJw1Sw8LAQ9T6h5pjJABCGYe6Jsvtc",
+          "dex": "pumpswap",
+          "reserveUsd": 17228.61
+        }
+      ]
+    },
+    {
+      "takenAt": "2026-12-13T19:30:00.000Z",
+      "pageCount": 1,
+      "rawHash": "f6640aa65bd19b8b6d2771b1ed00aba1d6ed6e545538dbb90f979160e51a6297",
+      "pools": [
+        {
+          "address": "5GrAJNKmA76uMqZJw1Sw8LAQ9T6h5pjJABCGYe6Jsvtc",
+          "dex": "pumpswap",
+          "reserveUsd": 15810.06
+        }
+      ]
+    },
+    {
+      "takenAt": "2026-12-13T20:15:00.000Z",
+      "pageCount": 1,
+      "rawHash": "f6640aa65bd19b8b6d2771b1ed00aba1d6ed6e545538dbb90f979160e51a6297",
+      "pools": [
+        {
+          "address": "5GrAJNKmA76uMqZJw1Sw8LAQ9T6h5pjJABCGYe6Jsvtc",
+          "dex": "pumpswap",
+          "reserveUsd": 14651.98
+        }
+      ]
+    },
+    {
+      "takenAt": "2026-12-13T21:15:00.000Z",
+      "pageCount": 1,
+      "rawHash": "f6640aa65bd19b8b6d2771b1ed00aba1d6ed6e545538dbb90f979160e51a6297",
+      "pools": [
+        {
+          "address": "5GrAJNKmA76uMqZJw1Sw8LAQ9T6h5pjJABCGYe6Jsvtc",
+          "dex": "pumpswap",
+          "reserveUsd": 13144.17
+        }
+      ]
+    },
+    {
+      "takenAt": "2026-12-13T22:00:00.000Z",
+      "pageCount": 1,
+      "rawHash": "f6640aa65bd19b8b6d2771b1ed00aba1d6ed6e545538dbb90f979160e51a6297",
+      "pools": [
+        {
+          "address": "5GrAJNKmA76uMqZJw1Sw8LAQ9T6h5pjJABCGYe6Jsvtc",
+          "dex": "pumpswap",
+          "reserveUsd": 12707.28
+        }
+      ]
+    },
+    {
+      "takenAt": "2026-12-13T23:00:00.000Z",
+      "pageCount": 1,
+      "rawHash": "f6640aa65bd19b8b6d2771b1ed00aba1d6ed6e545538dbb90f979160e51a6297",
+      "pools": [
+        {
+          "address": "5GrAJNKmA76uMqZJw1Sw8LAQ9T6h5pjJABCGYe6Jsvtc",
+          "dex": "pumpswap",
+          "reserveUsd": 13289.26
+        }
+      ]
+    },
+    {
+      "takenAt": "2026-12-13T23:45:00.000Z",
+      "pageCount": 1,
+      "rawHash": "f6640aa65bd19b8b6d2771b1ed00aba1d6ed6e545538dbb90f979160e51a6297",
+      "pools": [
+        {
+          "address": "5GrAJNKmA76uMqZJw1Sw8LAQ9T6h5pjJABCGYe6Jsvtc",
+          "dex": "pumpswap",
+          "reserveUsd": 13178.86
+        }
+      ]
+    },
+    {
+      "takenAt": "2026-12-14T00:45:00.000Z",
+      "pageCount": 1,
+      "rawHash": "f6640aa65bd19b8b6d2771b1ed00aba1d6ed6e545538dbb90f979160e51a6297",
+      "pools": [
+        {
+          "address": "5GrAJNKmA76uMqZJw1Sw8LAQ9T6h5pjJABCGYe6Jsvtc",
+          "dex": "pumpswap",
+          "reserveUsd": 13447.04
+        }
+      ]
+    },
+    {
+      "takenAt": "2026-12-14T01:30:00.000Z",
+      "pageCount": 1,
+      "rawHash": "f6640aa65bd19b8b6d2771b1ed00aba1d6ed6e545538dbb90f979160e51a6297",
+      "pools": [
+        {
+          "address": "5GrAJNKmA76uMqZJw1Sw8LAQ9T6h5pjJABCGYe6Jsvtc",
+          "dex": "pumpswap",
+          "reserveUsd": 12507.72
+        }
+      ]
+    },
+    {
+      "takenAt": "2026-12-14T02:30:00.000Z",
+      "pageCount": 1,
+      "rawHash": "f6640aa65bd19b8b6d2771b1ed00aba1d6ed6e545538dbb90f979160e51a6297",
+      "pools": [
+        {
+          "address": "5GrAJNKmA76uMqZJw1Sw8LAQ9T6h5pjJABCGYe6Jsvtc",
+          "dex": "pumpswap",
+          "reserveUsd": 11422.72
+        }
+      ]
+    },
+    {
+      "takenAt": "2026-12-14T03:15:00.000Z",
+      "pageCount": 1,
+      "rawHash": "f6640aa65bd19b8b6d2771b1ed00aba1d6ed6e545538dbb90f979160e51a6297",
+      "pools": [
+        {
+          "address": "5GrAJNKmA76uMqZJw1Sw8LAQ9T6h5pjJABCGYe6Jsvtc",
+          "dex": "pumpswap",
+          "reserveUsd": 10192.91
+        }
+      ]
+    },
+    {
+      "takenAt": "2026-12-14T04:15:00.000Z",
+      "pageCount": 1,
+      "rawHash": "f6640aa65bd19b8b6d2771b1ed00aba1d6ed6e545538dbb90f979160e51a6297",
+      "pools": [
+        {
+          "address": "5GrAJNKmA76uMqZJw1Sw8LAQ9T6h5pjJABCGYe6Jsvtc",
+          "dex": "pumpswap",
+          "reserveUsd": 9457.64
+        }
+      ]
+    }
+  ]
+}
