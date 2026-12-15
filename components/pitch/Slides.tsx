@@ -34,7 +34,7 @@ export function Cover() {
     <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_1fr]">
       <div>
         <In><Kicker>Trading track · Solana</Kicker></In>
-        <In d={0.08}><h1 className="display hero-type leading-[0.98]">Liquidity collapsed. <span className="text-glow">You got paid.</span></h1></In>
+        <In d={0.08}><h1 className="display hero-type leading-[0.98]">Don't predict the rug. <span className="text-glow">Get paid by it.</span></h1></In>
         <In d={0.16}><p className="mt-8 max-w-[44ch] text-xl text-dim">The first cover for long-tail Solana tokens that pays when the pools drain, not when it&apos;s too late.</p></In>
         <In d={0.24} className="mt-9 flex flex-wrap gap-2">{["Live on devnet", "pm-AMM markets", "CoinGecko onchain data", "Hashes on Solana"].map((x) => <span key={x} className="rounded-full border border-edge bg-surface px-3.5 py-1.5 text-sm text-dim">{x}</span>)}</In>
       </div>

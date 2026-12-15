@@ -1,10 +1,10 @@
 /** One source for the name, the tagline and the links that carry them. */
 export const BRAND = {
   name: "Tailcover",
-  tagline: "Liquidity collapsed. You got paid.",
+  tagline: "Don't predict the rug. Get paid by it.",
   summary:
     "Pay a small fee to cover a long-tail Solana token. If its liquidity collapses across all its pools, USDC lands in your wallet.",
-  repo: "https://github.com/Khalid-000-ME/gecko",
+  repo: "https://github.com/Khalid-000-ME/TailCover",
   coingecko: "https://www.coingecko.com/en/api",
 } as const;
 

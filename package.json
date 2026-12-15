@@ -17,7 +17,8 @@
     "replay:build": "node scripts/build-replay.cjs",
     "keeper": "node keeper/index.cjs",
     "keeper:once": "node keeper/index.cjs --once",
-    "e2e": "node scripts/e2e-demo.cjs"
+    "e2e": "node scripts/e2e-demo.cjs",
+    "verify": "node scripts/verify.cjs"
   },
   "dependencies": {
     "@anchor-lang/core": "^1.0.0",

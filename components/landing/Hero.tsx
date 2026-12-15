@@ -22,9 +22,9 @@ export function Hero() {
       <motion.div style={reduce ? undefined : { scale, rotateX, opacity, transformOrigin: "50% 100%" }} className="grid gap-1.5 lg:min-h-[calc(100svh-2rem)] lg:grid-cols-[1.08fr_1fr]">
         <div className="relative flex min-h-[min(600px,80svh)] flex-col justify-end overflow-hidden rounded-frame border border-edge bg-gradient-to-b from-raised to-surface px-5 pb-8 pt-28 sm:px-10 sm:pb-12">
           <motion.div style={reduce ? undefined : { y: textY }}>
-            <h1 className="display hero-type"><FocusLines lines={["Liquidity", "collapsed.", <span key="p" className="text-glow">You got paid.</span>]} /></h1>
+            <h1 className="display hero-type"><FocusLines lines={["Don't predict", "the rug.", <span key="p" className="text-glow">Get paid by it.</span>]} /></h1>
             <Reveal delay={0.45}>
-              <p className="mt-6 max-w-[46ch] text-[1.06rem] text-dim">Price protection exists for SOL and BTC. The long tail has none. Tailcover covers the thing that actually kills small tokens: liquidity.</p>
+              <p className="mt-6 max-w-[46ch] text-[1.06rem] text-dim">Small tokens die when the pools drain. Tailcover is seven-day cover that pays out, step by step, the moment liquidity collapses.</p>
             </Reveal>
             <Reveal delay={0.6} className="mt-8"><TokenSearch /></Reveal>
           </motion.div>
