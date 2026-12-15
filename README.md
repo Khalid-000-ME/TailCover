@@ -41,9 +41,23 @@ Small tokens rarely die by price alone. The pool is pulled or drained, and there
 
 You don't wait for expiry. When a reading crosses a step, a desk buys that part of your cover for $0.99 on the dollar, in one transaction. If you think a token is solid, you can take the other side and earn the fee when nothing happens.
 
-![A token's price and cover quote](docs/img/token.jpg)
+![Markets: platform figures and live step prices for every open token](docs/img/markets.jpg)
 
-![Live markets for eight tokens](docs/img/markets.jpg)
+### Live market data
+
+- **80 tokens, refreshed every six hours.** The keeper pulls trending, top-volume and new Solana pools from CoinGecko, profiles every token's pools and prices its cover with the same model that opens markets.
+- **Prices every few seconds.** One batched CoinGecko call covers up to 100 tokens: price, 24h change, volume and market cap, flashing as they move.
+- **Search by name.** Type a symbol or name, or paste an address or link.
+- **Token pages** show a live price, a 1d, 7d or 30d chart with volume, every pool and its share, and a self-updating trades feed.
+- **Platform figures**: markets live, liquidity watched, cover in force, readings hashed and a countdown to the next hourly reading.
+
+Live data is for display. Payouts rest only on the hourly readings, hashed into Solana memos.
+
+![Every tracked token, sortable, with live prices](docs/img/catalog.jpg)
+
+![A token's price, live chart and cover quote](docs/img/token.jpg)
+
+![My cover: how it goes and the cheapest open markets](docs/img/cover.jpg)
 
 ## How it works
 
