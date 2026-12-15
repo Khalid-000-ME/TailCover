@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { LoaderCircle, Play } from "lucide-react";
+import { Check, LoaderCircle, Play } from "lucide-react";
 import { api, useApi } from "@/lib/fetcher";
 import { pct } from "@/lib/format";
 import type { EpochView } from "@/lib/types";
@@ -38,6 +38,7 @@ export function DemoView() {
   const mine = positions.data?.find((p) => p.epoch.epochId === e?.epochId);
   const open = e && e.status === "open" && Date.parse(e.expiresAt) > Date.now();
   const falling = Boolean(e?.steps.some((s) => s.crossedAt));
+  const stage = !e ? 0 : !mine?.coverUsd ? 1 : !falling ? 2 : mine.soldUsd > 0 || mine.collectableUsd === 0 ? 4 : 3;
 
   return (
     <Page title="Watch a collapse pay out" intro="Real tokens don't collapse on cue, so this replays one. The markets, your cover and the payout are the real thing on devnet.">
@@ -55,6 +56,7 @@ export function DemoView() {
                   {open && e.demo ? (e.demo.playing ? <span className="num text-sm text-dim">{e.demo.cursor < e.demo.length ? `Reading ${e.demo.cursor} of ${e.demo.length}, one every ${d.stepSeconds}s` : "Replay finished"}</span> : <button type="button" className="btn btn-primary" disabled={busy} onClick={() => act({ action: "play", epochId: e.epochId })}><Play className="h-4 w-4" fill="currentColor" />Play the collapse</button>) : null}
                 </div>
                 {e && r.data ? <LiquidityChart points={r.data.readings} L0={e.L0} caption={`Deepest fall so far ${pct(e.maxDrawdown)}.`} /> : !e ? <LiquidityChart points={replay.points} L0={replay.points[0].totalReserveUsd} caption={replay.label} /> : <div className="skeleton h-[300px]" />}
+                {e ? <StepTrack e={e} /> : null}
                 {e ? <Link className="link mt-3 inline-block text-sm" href={`/readings/${e.mint}?epoch=${encodeURIComponent(e.epochId)}`}>Readings and hashes for this run</Link> : null}
               </section>
               {mine ? <PositionCard p={mine} onPaid={() => positions.reload()} /> : null}
@@ -62,9 +64,7 @@ export function DemoView() {
             {open && !falling ? <CoverPanel mint={e.mint} epochId={e.epochId} symbol={e.symbol} onChange={positions.reload} /> : (
               <section className="card p-6">
                 <h2 className="display text-2xl">{e ? (falling ? "It's paying out" : "This run has ended") : "Run it yourself"}</h2>
-                <ol className="mt-5 grid gap-3 text-dim">
-                  {["Open five markets on devnet", "Buy cover", "Play the collapse", "Collect at each step"].map((x, i) => <li key={x} className="flex gap-3"><span className="num text-glow">{i + 1}</span>{x}</li>)}
-                </ol>
+                <Timeline stage={stage} />
                 {!e || !open ? <button type="button" className="btn btn-primary mt-7 w-full" disabled={busy || !d.enabled} onClick={() => act({ action: "start", replay: replay.name })}>{busy ? <><LoaderCircle className="h-4 w-4 animate-spin" />Opening five markets</> : <>Start a run<ArrowTile /></>}</button> : null}
                 {!d.enabled ? <p className="mt-4 text-sm text-faint">Demo runs are switched off on this server.</p> : null}
               </section>
@@ -73,5 +73,44 @@ export function DemoView() {
         </>
       )}
     </Page>
+  );
+}
+
+const TIMELINE = [
+  ["Open five markets", "One pm-AMM market per step, on devnet, with test USDC."],
+  ["Buy cover", "Your wallet signs one transaction for all five steps."],
+  ["Play the collapse", "Each replayed reading is hashed and written to a Solana memo."],
+  ["Collect at each step", "The desk buys each crossed step at $0.99, before expiry."],
+];
+
+/** Where the run is: done steps in lime, the current one in blue. */
+function Timeline({ stage }: { stage: number }) {
+  return (
+    <ol className="relative mt-6 grid gap-5">
+      <span aria-hidden className="absolute bottom-3 left-[11px] top-3 w-px bg-edge" />
+      {TIMELINE.map(([t, d], i) => {
+        const done = i < stage, now = i === stage;
+        return (
+          <li key={t} className="relative flex gap-4" aria-current={now ? "step" : undefined}>
+            <span className={`num relative z-10 grid h-6 w-6 shrink-0 place-items-center rounded-full border text-xs transition-colors duration-500 ${done ? "border-pay bg-pay text-char" : now ? "border-brand bg-brand text-white shadow-[0_0_18px_rgb(var(--brand)/0.6)]" : "border-strong bg-surface text-faint"}`}>{done ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : i + 1}</span>
+            <span><span className={`block font-medium ${done || now ? "text-text" : "text-dim"}`}>{t}</span><span className="mt-0.5 block text-sm text-faint">{d}</span></span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/** The five steps of the run, lit as each is crossed. */
+function StepTrack({ e }: { e: EpochView }) {
+  return (
+    <div className="mt-5 grid grid-cols-5 gap-1.5">
+      {e.steps.map((s) => (
+        <div key={s.k} className={`rounded-ctl border px-3 py-2.5 transition-colors duration-500 ${s.crossedAt ? "border-pay/40 bg-pay/10" : "border-edge bg-surface"}`}>
+          <p className="num text-sm text-text">−{s.k}%</p>
+          <p className={`mt-0.5 text-xs ${s.crossedAt ? "text-pay" : "text-faint"}`}>{s.crossedAt ? "Paid" : "Waiting"}</p>
+        </div>
+      ))}
+    </div>
   );
 }

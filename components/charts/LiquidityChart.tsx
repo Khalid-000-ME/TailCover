@@ -18,7 +18,10 @@ export function LiquidityChart({ points, L0, from, to, height = 340, caption }: 
   const [hover, setHover] = useState<number | null>(null);
   const g = useMemo(() => {
     const t0 = Date.parse(from ?? points[0]?.takenAt ?? "");
-    const t1 = Math.max(Date.parse(to ?? points.at(-1)?.takenAt ?? ""), t0 + 1);
+    // Fit the axis to the readings so far, with room ahead, rather than squeezing them against a week-long axis.
+    const tEnd = Date.parse(to ?? points.at(-1)?.takenAt ?? "");
+    const tLast = Date.parse(points.at(-1)?.takenAt ?? "") || t0;
+    const t1 = Math.max(t0 + 1, Math.min(tEnd, Math.max(tLast + (tLast - t0) * 0.12, t0 + 6 * 3_600_000)));
     const top = Math.max(L0, ...points.map((p) => p.totalReserveUsd)) * 1.06;
     const x = (iso: string) => PAD.l + ((Date.parse(iso) - t0) / (t1 - t0)) * (W - PAD.l - PAD.r);
     const y = (v: number) => PAD.t + (1 - v / top) * (height - PAD.t - PAD.b);
@@ -68,6 +71,8 @@ export function LiquidityChart({ points, L0, from, to, height = 340, caption }: 
         })}
         {points.length > 1 ? <path d={`${g.line}L${g.x(last.takenAt)},${height - PAD.b}L${g.x(points[0].takenAt)},${height - PAD.b}Z`} fill={`url(#${id})`} /> : null}
         <path d={g.line} fill="none" stroke="rgb(var(--brand))" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+        <line x1={PAD.l} x2={W - PAD.r} y1={g.y(L0)} y2={g.y(L0)} stroke="rgb(var(--glow) / 0.35)" strokeWidth="1" />
+        <text x={W - PAD.r + 10} y={g.y(L0) + 4} fontSize="12" fill="rgb(var(--dim))">Baseline</text>
         <line x1={PAD.l} x2={W - PAD.r} y1={height - PAD.b} y2={height - PAD.b} stroke="var(--edge)" />
         <text x={PAD.l} y={height - 8} fontSize="12" fill="rgb(var(--faint))">{when(new Date(g.t0).toISOString())}</text>
         <text x={W - PAD.r} y={height - 8} fontSize="12" textAnchor="end" fill="rgb(var(--faint))">{when(new Date(g.t1).toISOString())}</text>
