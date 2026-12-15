@@ -3,6 +3,9 @@ const nextConfig = {
   reactStrictMode: true,
   // @anchor-lang/core is CJS; keep it on the bundler's transpile path.
   transpilePackages: ["@pm-amm/sdk"],
+  // Routes read data/ at runtime with computed paths, so tracing cannot see it.
+  outputFileTracingIncludes: { "/**": ["./data/**/*.json", "./data/**/*.jsonl"] },
+  outputFileTracingExcludes: { "/**": ["./data/runtime/**"] },
 
   webpack: (config, { isServer }) => {
     if (!isServer) {
