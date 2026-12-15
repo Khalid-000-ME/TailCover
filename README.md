@@ -3,9 +3,9 @@
 <h3 align="center">Don't predict the rug. Get paid by it.</h3>
 <p align="center">Seven-day cover for long-tail Solana tokens that pays out, step by step, when liquidity collapses.</p>
 <p align="center">
-  <a href="https://usetailcover.luffyy.tech"><b>Live app</b></a> ·
+  <a href="https://tailcover.luffyy.tech"><b>Live app</b></a> ·
   <a href="https://youtu.be/TNsj9V3EuXI"><b>Demo video</b></a> ·
-  <a href="https://usetailcover.luffyy.tech/pitch"><b>Pitch deck</b></a> ·
+  <a href="https://tailcover.luffyy.tech/pitch"><b>Pitch deck</b></a> ·
   <a href="#verify-it-yourself"><b>Verify it yourself</b></a>
 </p>
 
