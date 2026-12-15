@@ -87,3 +87,8 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 1ms !important; }
 }
+
+@keyframes flash-up { from { background: rgb(var(--glow) / 0.22); } to { background: transparent; } }
+@keyframes flash-down { from { background: rgb(var(--warn) / 0.2); } to { background: transparent; } }
+.flash-up { animation: flash-up 900ms ease-out; }
+.flash-down { animation: flash-down 900ms ease-out; }
