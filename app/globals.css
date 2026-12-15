@@ -92,3 +92,6 @@
 @keyframes flash-down { from { background: rgb(var(--warn) / 0.2); } to { background: transparent; } }
 .flash-up { animation: flash-up 900ms ease-out; }
 .flash-down { animation: flash-down 900ms ease-out; }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { [class*="animate-[marquee"] { animation: none; } }
