@@ -13,12 +13,16 @@ const Section = ({ id, title, children }: { id: string; title: string; children:
 const FLOW = [["Reading", "Every hour, sum every Solana pool of the token"], ["Crossing", "Compare with the baseline; 50, 65, 80, 90, 95% are the steps"], ["Payout", "The desk buys your cover for that step at $0.99 per $1"], ["Settlement", "At expiry, the deepest fall decides every step"]];
 const INPUTS: [string, keyof typeof pricing.COEF, string][] = [["Total liquidity", "liquidity", "log10 of dollars"], ["Age of the oldest pool", "age", "log10 of hours"], ["Number of pools", "pools", "over $500, up to 10"], ["Share in the biggest pool", "topShare", "0 to 1"], ["Hourly volatility", "vol", "7 days, up to 0.5"], ["Volume against liquidity", "turnover", "log10, up to 2"], ["Net selling", "sellImb", "last 300 trades"]];
 
+const TOC = [["liquidity", "The number"], ["steps", "Five steps"], ["pricing", "The price"], ["early", "Paid before expiry"], ["settlement", "Settlement"]];
+
 export default function HowItWorks() {
   return (
     <Page title="How it works" intro="A token's cover is five yes-or-no markets on one number: how far its liquidity falls.">
       <ol className="mb-16 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-4">
         {FLOW.map(([t, d], i) => <li key={t} className="card p-6"><span className="num text-glow">{i + 1}</span><h3 className="display mt-8 text-lg">{t}</h3><p className="mt-2 text-dim">{d}</p></li>)}
       </ol>
+      <div className="grid gap-10 lg:grid-cols-[1fr_220px]">
+      <div className="min-w-0">
       <Section id="liquidity" title="The number">
         <p>Liquidity is the dollar reserve of every Solana pool that holds the token, added up, from CoinGecko. When an epoch opens, that sum becomes the <strong>baseline</strong>. Everyone in the epoch shares it.</p>
         <Code>{"L(t) = sum of reserve_in_usd over all pools\nd(t) = 1 − L(t) / L0\nD    = the deepest d(t) in the epoch"}</Code>
@@ -43,6 +47,15 @@ export default function HowItWorks() {
         <p>At expiry the keeper publishes the deepest fall, the reading that set it and every hash, then waits six hours. After that it resolves all five markets, and each winning token claims 1 USDC.</p>
         <p>Each reading&apos;s hash is in a Solana memo. The readings page shows <strong>how to recompute one</strong> yourself.</p>
       </Section>
+      </div>
+      <nav aria-label="On this page" className="hidden lg:block">
+        <div className="sticky top-32 border-l border-edge pl-5">
+          <p className="text-sm text-faint">On this page</p>
+          <ul className="mt-3 grid gap-2.5 text-sm">{TOC.map(([id, t]) => <li key={id}><a href={`#${id}`} className="text-dim transition-colors hover:text-text">{t}</a></li>)}</ul>
+          <a href="/demo" className="btn btn-primary mt-8">Watch a payout</a>
+        </div>
+      </nav>
+      </div>
     </Page>
   );
 }
