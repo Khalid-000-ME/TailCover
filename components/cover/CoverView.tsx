@@ -5,8 +5,9 @@ import { useApi } from "@/lib/fetcher";
 import { usd, when } from "@/lib/format";
 import type { Position } from "@/lib/types";
 import { useWallet } from "@/components/WalletProvider";
-import { Empty, Notice, Page, TxLink } from "@/components/ui";
+import { Notice, Page, TxLink } from "@/components/ui";
 import { PositionCard, type Receipt } from "./PositionCard";
+import { Onboard } from "./Onboard";
 
 export function CoverView() {
   const { address } = useWallet();
@@ -33,7 +34,7 @@ export function CoverView() {
     <Page title="My cover" intro="Read from your wallet. Crossed a step? Collect it.">
       {error && !data ? <Notice>{error.message}</Notice> : null}
       {!address || loading ? <div className="skeleton h-64" /> : null}
-      {data && !data.length ? <Empty title="No cover yet" action={{ href: "/markets", label: "Find a token" }}>Cover you buy or sell shows up here.</Empty> : null}
+      {data && !data.length ? <Onboard /> : null}
       <div className="grid gap-4">{data?.map((p) => <PositionCard key={p.epoch.epochId} p={p} onPaid={add} />)}</div>
       {receipts.length ? (
         <section className="mt-14">
