@@ -9,7 +9,7 @@ export default function OG() {
   return new ImageResponse(
     <div style={{ width: "100%", height: "100%", display: "flex", background: "#07080c", color: "#f1f3f8" }}>
       <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 620, padding: 64 }}>
-        <div style={{ fontSize: 34 }}>Tailcover</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 34 }}><svg width="44" height="44" viewBox="0 0 32 32" fill="none"><path d="M4.5 8.5C13 8.5 12.5 23 21 23" stroke="#3f6bff" strokeWidth="3.6" strokeLinecap="round" /><circle cx="26" cy="23" r="3.6" fill="#c9f26b" /></svg>Tailcover</div>
         <div style={{ display: "flex", flexDirection: "column", fontSize: 82, lineHeight: 1.02, letterSpacing: -3 }}><span>Liquidity</span><span>collapsed.</span><span style={{ color: "#b4c6ff" }}>You got paid.</span></div>
         <div style={{ fontSize: 26, color: "#a6abb8" }}>Cover for long-tail Solana tokens</div>
       </div>
