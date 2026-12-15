@@ -11,6 +11,7 @@ import { TokenSearch } from "./landing/TokenSearch";
 import { TokenIcon } from "./TokenIcon";
 import { Change, Flash, LiveDot } from "./Live";
 import { Attribution, Page } from "./ui";
+import { StatStrip } from "./Stats";
 
 export type CatalogToken = { mint: string; symbol: string; name: string; imageUrl: string | null; liquidityUsd: number; pools: number; ageHours: number; eligible: boolean; reason: string | null; coverPct: number | null; epochId: string | null };
 type Catalog = { builtAt: string | null; tokens: CatalogToken[] };
@@ -26,6 +27,7 @@ export function MarketsView() {
 
   return (
     <Page title="Markets" intro="Every coverable token, priced live. We don't score tokens. The market prices them." aside={<TokenSearch id="mint-markets" />}>
+      <StatStrip className="mb-14" />
       <section aria-labelledby="open-h">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <h2 id="open-h" className="display text-2xl">Open markets <span className="num text-lg text-faint">{open.length || ""}</span></h2>
