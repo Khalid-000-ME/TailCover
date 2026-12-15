@@ -59,6 +59,18 @@ Live data is for display. Payouts rest only on the hourly readings, hashed into 
 
 ![My cover: how it goes and the cheapest open markets](docs/img/cover.jpg)
 
+## Where today's tools fall short
+
+| Tool | What it does | Where it falls short |
+|---|---|---|
+| Rug and token scanners | Flag risky contracts before you buy | Stop at the buy. Nothing pays once you hold and the pool goes |
+| Price alerts and stop-losses | Sell when the price drops | Fire on price, but with no liquidity left there is nobody to sell to |
+| Liquidity locks | Lock one pool for a while | Cover one pool only. Other pools, dumps and unlocks are untouched |
+| Options and perps | Hedge price moves | Listed for SOL, BTC and majors, never the long tail |
+| DeFi insurance | Covers hacks of named protocols | Claims go to votes and take weeks. Liquidity collapse isn't covered |
+
+Tailcover triggers on liquidity summed over every pool, pays the moment a step is crossed, is priced by open markets and settles on hashed data anyone can check.
+
 ## How it works
 
 ![Architecture](docs/architecture.svg)

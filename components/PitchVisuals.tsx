@@ -199,3 +199,20 @@ export function Stack({ groups }: { groups: [string, string[]][] }) {
     </div>
   );
 }
+
+/** Existing tools, what they do and where they stop. */
+export function Gaps({ rows }: { rows: [string, string, string][] }) {
+  return (
+    <div className="grid gap-1.5">
+      {rows.map(([t, does, lacks]) => (
+        <div key={t} className="card grid gap-x-6 gap-y-1 p-5 sm:grid-cols-[170px_1fr]">
+          <p className="font-medium text-text">{t}</p>
+          <div>
+            <p className="text-base text-faint">{does}</p>
+            <p className="mt-1 text-base text-dim"><span className="text-warn">Falls short: </span>{lacks}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}

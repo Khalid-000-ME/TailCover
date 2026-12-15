@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Deck } from "@/components/Deck";
-import { Architecture, Big, CollapseVisual, Compare, Flow, Ladder, Live, Needs, Pains, Road, Stack } from "@/components/PitchVisuals";
+import { Architecture, Big, CollapseVisual, Compare, Gaps, Flow, Ladder, Live, Needs, Pains, Road, Stack } from "@/components/PitchVisuals";
 import { ArrowTile } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Pitch" };
@@ -21,6 +21,17 @@ export default function Pitch() {
               ["Scanners stop at the buy", "Hundreds of tools warn before you buy. Nothing pays after."],
               ["No hedge exists", "Options and perps list SOL and BTC, never the long tail."],
               ["Insurance is slow", "Claims, committees and weeks of waiting, if it pays at all."],
+            ]} />
+          ),
+        },
+        {
+          kicker: "Current solutions", title: "Where today's tools fall short", visual: (
+            <Gaps rows={[
+              ["Rug scanners", "Flag risky contracts before you buy.", "Stop at the buy. Nothing pays once the pool goes."],
+              ["Price alerts, stop-losses", "Sell when the price drops.", "With no liquidity left, there's nobody to sell to."],
+              ["Liquidity locks", "Lock one pool for a while.", "One pool only. Dumps, other pools and unlocks aren't covered."],
+              ["Options and perps", "Hedge price moves.", "Listed for SOL, BTC and majors, never the long tail."],
+              ["DeFi insurance", "Covers hacks of named protocols.", "Claim votes take weeks. Liquidity collapse isn't covered."],
             ]} />
           ),
         },
