@@ -85,19 +85,18 @@ function CatalogTable({ catalog, live, loading }: { catalog: Catalog | null; liv
       </button>
     </th>
   );
-  const counts = { all: catalog?.tokens.length ?? 0, coverable: catalog?.tokens.filter((t) => t.eligible).length ?? 0, open: catalog?.tokens.filter((t) => t.epochId).length ?? 0 };
 
   return (
     <section className="mt-16" aria-labelledby="all-h">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 id="all-h" className="display text-2xl">All tokens</h2>
-          <p className="mt-1 text-sm text-dim">Live prices every few seconds. Cover is the model&apos;s price for seven days.</p>
+          <h2 id="all-h" className="display text-2xl">Moving now</h2>
+          <p className="mt-1 text-sm text-dim">Trending, top-volume and new Solana tokens, priced live. Any other token: search by name or address.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <div role="tablist" aria-label="Show" className="flex rounded-ctl bg-surface p-1">
             {(["coverable", "open", "all"] as const).map((f) => (
-              <button key={f} role="tab" type="button" aria-selected={filter === f} onClick={() => setFilter(f)} className={`min-h-[36px] rounded-lg px-3 text-sm capitalize ${filter === f ? "bg-raised text-text" : "text-dim hover:text-text"}`}>{f} <span className="num text-faint">{counts[f]}</span></button>
+              <button key={f} role="tab" type="button" aria-selected={filter === f} onClick={() => setFilter(f)} className={`min-h-[36px] rounded-lg px-3 text-sm capitalize ${filter === f ? "bg-raised text-text" : "text-dim hover:text-text"}`}>{f}</button>
             ))}
           </div>
           <label className="relative">
@@ -127,11 +126,32 @@ function CatalogTable({ catalog, live, loading }: { catalog: Catalog | null; liv
                   </tr>
                 );
               })}
-              {!rows.length ? <tr><td colSpan={8} className="py-10 text-center text-dim">No tokens match.</td></tr> : null}
+              {!rows.length ? <tr><td colSpan={8} className="py-6"><Elsewhere q={q} /></td></tr> : null}
             </tbody>
           </table>
         </div>
       )}
     </section>
+  );
+}
+
+type Hit = { mint: string; symbol: string; name: string; imageUrl: string | null; liquidityUsd: number };
+
+/** When the list has no match, look across every Solana token CoinGecko knows. */
+function Elsewhere({ q }: { q: string }) {
+  const term = q.trim();
+  const { data, loading } = useApi<Hit[]>(term.length >= 2 ? `/api/search?q=${encodeURIComponent(term)}` : null);
+  if (term.length < 2) return <p className="text-center text-dim">Nothing here yet. Search any token above.</p>;
+  if (loading && !data) return <div className="skeleton h-24" />;
+  if (!data?.length) return <p className="text-center text-dim">No Solana token matches &ldquo;{term}&rdquo;.</p>;
+  return (
+    <div>
+      <p className="mb-3 text-sm text-faint">From all Solana tokens</p>
+      <ul className="grid gap-1.5 sm:grid-cols-2">
+        {data.map((t) => (
+          <li key={t.mint}><Link href={`/token/${t.mint}`} className="flex items-center gap-3 rounded-ctl border border-edge px-3 py-2.5 hover:border-strong"><TokenIcon src={t.imageUrl} symbol={t.symbol} className="h-7 w-7" /><span className="min-w-0 flex-1"><span className="block font-medium">{t.symbol}</span><span className="block truncate text-xs text-faint">{t.name}</span></span><span className="num text-sm text-dim">{compactUsd(t.liquidityUsd)}</span></Link></li>
+        ))}
+      </ul>
+    </div>
   );
 }

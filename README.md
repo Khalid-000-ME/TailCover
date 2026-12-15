@@ -45,7 +45,7 @@ You don't wait for expiry. When a reading crosses a step, a desk buys that part 
 
 ### Live market data
 
-- **80 tokens, refreshed every six hours.** The keeper pulls trending, top-volume and new Solana pools from CoinGecko, profiles every token's pools and prices its cover with the same model that opens markets.
+- **Every token that's moving, refreshed every six hours.** The keeper pulls trending, top-volume and new Solana pools from CoinGecko, profiles every token's pools and prices its cover with the same model that opens markets. Any other token is one search away.
 - **Prices every few seconds.** One batched CoinGecko call covers up to 100 tokens: price, 24h change, volume and market cap, flashing as they move.
 - **Search by name.** Type a symbol or name, or paste an address or link.
 - **Token pages** show a live price, a 1d, 7d or 30d chart with volume, every pool and its share, and a self-updating trades feed.
@@ -53,7 +53,7 @@ You don't wait for expiry. When a reading crosses a step, a desk buys that part 
 
 Live data is for display. Payouts rest only on the hourly readings, hashed into Solana memos.
 
-![Every tracked token, sortable, with live prices](docs/img/catalog.jpg)
+![Tokens moving now, sortable, with live prices](docs/img/catalog.jpg)
 
 ![A token's price, live chart and cover quote](docs/img/token.jpg)
 

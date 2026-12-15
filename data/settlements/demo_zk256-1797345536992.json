@@ -1,0 +1,78 @@
+{
+  "body": {
+    "v": 1,
+    "epochId": "demo:zk256-1797345536992",
+    "mint": "GfU6MjnZagCCbfiaFbnAvVpC92D4rQntt6hHGTLypump",
+    "symbol": "ZK256",
+    "demo": true,
+    "openedAt": "2026-12-15T14:38:56.992Z",
+    "expiresAt": "2026-12-15T15:38:58.000Z",
+    "L0": 33098.81,
+    "baselineReadingHash": "188e59306df6954c45c94363cffaf59dd03f8ee2355ad379e7dd90a0f0bbdebf",
+    "maxDrawdown": 0.7142604220514273,
+    "decidedBy": {
+      "takenAt": "2026-12-15T14:45:04.407Z",
+      "totalReserveUsd": 9457.64,
+      "canonicalHash": "99d63aa4fdd52b9d9973a6b9e517a99308710a02ecc1145a0b8117708f4ef666",
+      "memoTx": "3cA4DNeeZBRVdG4tpfWSqs3jwzUoqTGLxeLvQD3Qh3ZB6FBzYYZ3BYjrHdza2p2Y7kDjjrMbfH4UsjdcwHSe7mqL"
+    },
+    "coverage": 1,
+    "outcomes": [
+      {
+        "k": 50,
+        "outcome": "YES",
+        "crossedAt": "2026-12-15T14:41:02.652Z"
+      },
+      {
+        "k": 65,
+        "outcome": "YES",
+        "crossedAt": "2026-12-15T14:41:10.655Z"
+      },
+      {
+        "k": 80,
+        "outcome": "NO",
+        "crossedAt": null
+      },
+      {
+        "k": 90,
+        "outcome": "NO",
+        "crossedAt": null
+      },
+      {
+        "k": 95,
+        "outcome": "NO",
+        "crossedAt": null
+      }
+    ],
+    "readingHashes": [
+      "188e59306df6954c45c94363cffaf59dd03f8ee2355ad379e7dd90a0f0bbdebf",
+      "4c514bb04d01670e628a583f8ddea3143997905c1bdc6fe54774fa5da19731c4",
+      "5d03252541630dbfa2e5b568a4b0d876fd51587ec373a44a80daa8993e831a23",
+      "439686abede9ac99b699e255d4f93c305043c25c83b61e4f151391effe2fe0c2",
+      "9bed759cbe89a0b2cec61942a115776badd5c4392272465b1eb3d6381e798056",
+      "fe2d6224ac5f6e04f830ae79b10126a909c659025df48bdc362d80262d4a3796",
+      "da4c66c71ed722b7466225435838dbe272bdddf95ff7ac7687161b5dce331498",
+      "9a5d3d3201c084bed91456d585b8a7cb89f589326519895a61f469808c252e5a",
+      "6174539518c939fe8b59d6a99ea92ed6a75003ac2375cfd137414022cfa7dd63",
+      "8ba66286d85145f42fd370174492bdc335fd7ed5f1a5c8751f47b371f632676b",
+      "30dec54b0990a9108345315a36dc3a1258f14edb7ac718e8a250f3dd4b926814",
+      "3546bd9763676807e85e51e8e8d5499a8e67b935247c2267a517f7bd0757702c",
+      "087da0ed1a39782f8ef52e45269d4386ad1291a90a14bd3fd5dc5bcf2c5575da",
+      "3375ac166049939343084b09a9805b986174b0a1599e4bfca2815f15895b5d09",
+      "501b96c74fc8ab0504bba0a073ab0bc18ddfe543bd4b035803166dd929952293",
+      "b94bacbe3f9a7aff3d99ac8f8bc74249420c9cfad8645dd8a86a9fa4f1b92a07",
+      "bbbf5067511e9485afcd3574914d8a4ae5e4f2103a37ba95fda7b9cb5f97ca9f",
+      "e689a9c414c99359a51f480ad90a26546e59a5d20169c89c377b9628dd4fecd3",
+      "ff06177f392050c2c7d845cfd81c9a38c2c7532304374619f9fac6ee25271022",
+      "a92175922d2bd99c48d8192506a3ccf27532bc02f109fe082a176cbb64094808",
+      "426fc04393d34a5a379970ba347539a0183c19d5f842df8ea929c67b15f29125",
+      "673e5a9bb004088e51b03e52e89c0ac0f24f9d6232850adfbf0270f803aaabf0",
+      "183794f9553067713afb7abf2f4b2a4a0b3e7aa1add59a5c06ed7a694a0b4cfa",
+      "ed80745c389388603f96a09a778f933e5902cd2ee35db19c506ab063dfe99a09",
+      "99d63aa4fdd52b9d9973a6b9e517a99308710a02ecc1145a0b8117708f4ef666"
+    ]
+  },
+  "hash": "8d6b73dfd7a7f8150bf5ee4e81181a3f68296889078e50debf9002460cc120a8",
+  "memoTx": "3Avfs8XCb9c8f3tn5xJpp5PqMNoE5H152X6zf1Cr4WXZuSEA7eFoJrXLbko3asytmcdLNMLJ38zzC8Jcuvf75Hu5",
+  "settledAt": "2026-12-15T15:39:06.882Z"
+}

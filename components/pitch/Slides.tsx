@@ -311,7 +311,7 @@ export function Arch() {
 export function Traction() {
   const s = useStats().data;
   const cat = useApi<{ tokens: { mint: string; symbol: string; imageUrl: string | null }[] }>("/api/catalog").data?.tokens ?? [];
-  const figs: [string, number, (n: number) => string][] = s ? [["markets live on devnet", s.openMarkets, (n) => String(Math.round(n))], ["liquidity watched", s.baselineUsd, compactUsd], ["tokens priced live", s.tracked, (n) => String(Math.round(n))], ["readings hashed", s.readings, (n) => String(Math.round(n))]] : [];
+  const figs: [string, number, (n: number) => string][] = s ? [["markets live on devnet", s.openMarkets, (n) => String(Math.round(n))], ["liquidity watched", s.baselineUsd, compactUsd], ["cover in force", s.coverOutstanding, compactUsd], ["readings hashed", s.readings, (n) => String(Math.round(n))]] : [];
   return (
     <div>
       <Kicker>Live now</Kicker>
@@ -387,7 +387,7 @@ export function Model() {
 /* 15 */
 export function Roadmap() {
   const stops: [string, string, string[]][] = [
-    ["Now", "Devnet", ["8 tokens, 40 markets", "80 tokens priced live", "Early payout desk"]],
+    ["Now", "Devnet", ["8 tokens, 40 markets", "Any Solana token, priced live", "Early payout desk"]],
     ["Q1 2027", "Mainnet", ["Real USDC", "Audited desk and keeper", "Vaults for cover sellers"]],
     ["Q2 2027", "Distribution", ["Cover from wallets and DEXs", "Step alerts on mobile", "Portfolio cover in one buy"]],
     ["Later", "Every long tail", ["More chains CoinGecko lists", "LP-side cover", "Open keeper network"]],

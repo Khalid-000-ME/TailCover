@@ -13,7 +13,7 @@ export const GET = (req: Request) =>
     const q = new URL(req.url).searchParams;
     const asked = (q.get("mints") ?? "").split(",").filter((m) => MINT.test(m)).slice(0, 100);
     const all = [...new Set([...(loadCatalog().tokens as { mint: string }[]).map((t) => t.mint), ...(store.loadEpochs() as { mint: string; demo?: unknown }[]).filter((e) => !e.demo).map((e) => e.mint)])];
-    const mints = asked.length ? asked : all.slice(0, 100);
+    const mints = asked.length ? asked : all.slice(0, 400);
     const [prices, epochs] = await Promise.all([quotes(mints), q.get("epochs") ? epochLiquidity() : Promise.resolve(undefined)]);
     return { at: new Date().toISOString(), prices, epochs, attribution: "Data by CoinGecko" };
   });
