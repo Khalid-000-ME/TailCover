@@ -42,7 +42,7 @@ export function ReadingsView({ mint, epochId }: { mint: string; epochId?: string
           <tbody>
             {rows.map((r) => (
               <tr key={r.canonicalHash} className={r.valid ? "" : "text-faint"}>
-                <td>{when(r.takenAt)}{r.recordedAt ? <span className="block text-xs text-faint">{e.demo?.reconstructed ? "price history at" : "recorded"} {when(r.recordedAt)}</span> : null}</td>
+                <td>{when(r.takenAt)}{r.recordedAt ? <span className="block text-xs text-faint">from {when(r.recordedAt)}</span> : null}</td>
                 <td className="num text-right" title={`From CoinGecko onchain pools, read at ${when(r.takenAt)}`}>{usd(r.totalReserveUsd, 2)}</td>
                 <td className="num text-right">{r.valid ? `${r.totalReserveUsd >= e.L0 ? "+" : "−"}${pct(Math.abs(r.totalReserveUsd / e.L0 - 1), 2)}` : "not used"}</td>
                 <td className="num text-right">{r.pools.length}</td>

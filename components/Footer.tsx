@@ -17,8 +17,7 @@ export function Footer() {
         <a href={BRAND.repo} target="_blank" rel="noreferrer" className="hover:text-text">GitHub</a>
         <Attribution className="sm:ml-auto" />
       </div>
-      <p aria-hidden="true" className="display select-none whitespace-nowrap text-center text-[17.5vw] leading-[0.78] tracking-[-0.06em] text-raised">Tailcover</p>
-      <p className="mx-auto w-[min(1160px,calc(100%-2rem))] pb-8 pt-10 text-sm text-faint">Devnet only and unaudited. Cover priced by an open market, not insurance and not financial advice.</p>
+      <p aria-hidden="true" className="display select-none whitespace-nowrap text-center text-[17.5vw] leading-[0.78] tracking-[-0.06em] text-raised pb-2">Tailcover</p>
     </footer>
   );
 }

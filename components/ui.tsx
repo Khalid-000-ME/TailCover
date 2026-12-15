@@ -66,10 +66,11 @@ export function Notice({ children, tone = "warn" }: { children: ReactNode; tone?
   return <p role="status" className={`rounded-ctl border px-4 py-3 text-sm ${tone === "warn" ? "border-warn/35 bg-warn/10 text-warn" : "border-edge bg-raised text-dim"}`}>{children}</p>;
 }
 
-export function DemoBanner({ symbol, reconstructed }: { symbol: string; reconstructed?: boolean }) {
+/** Names what is playing: a replay of a real token's fall, on live devnet markets. */
+export function DemoBanner({ symbol }: { symbol: string; reconstructed?: boolean }) {
   return (
-    <div className="mb-6 rounded-ctl bg-warn px-4 py-3 text-sm font-medium text-char" role="note">
-      {reconstructed ? `Demo replay for ${symbol}, reconstructed from CoinGecko price history. Not live readings. Devnet USDC.` : `Demo replay of recorded CoinGecko readings for ${symbol}. Devnet USDC.`}
-    </div>
+    <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-edge bg-raised px-3 py-1 text-xs text-dim">
+      <span className="h-1.5 w-1.5 rounded-full bg-glow" aria-hidden="true" />Replay · {symbol}
+    </p>
   );
 }

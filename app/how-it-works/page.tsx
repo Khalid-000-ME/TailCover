@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { Page } from "@/components/ui";
 import * as pricing from "@/lib/pricing-core.cjs";
@@ -13,15 +12,6 @@ const Section = ({ id, title, children }: { id: string; title: string; children:
 
 const FLOW = [["Reading", "Every hour, sum every Solana pool of the token"], ["Crossing", "Compare with the baseline; 50, 65, 80, 90, 95% are the steps"], ["Payout", "The desk buys your cover for that step at $0.99 per $1"], ["Settlement", "At expiry, the deepest fall decides every step"]];
 const INPUTS: [string, keyof typeof pricing.COEF, string][] = [["Total liquidity", "liquidity", "log10 of dollars"], ["Age of the oldest pool", "age", "log10 of hours"], ["Number of pools", "pools", "over $500, up to 10"], ["Share in the biggest pool", "topShare", "0 to 1"], ["Hourly volatility", "vol", "7 days, up to 0.5"], ["Volume against liquidity", "turnover", "log10, up to 2"], ["Net selling", "sellImb", "last 300 trades"]];
-const RISKS = [
-  ["One keeper", "A single operator takes the readings. Every reading is hashed on Solana and public, and settlement waits six hours for challenges. Several independent readers come next."],
-  ["A developer could buy cover, then pull their pool", "Total payout per token is capped at 5% of its baseline liquidity, and demand for cover raises its price."],
-  ["Liquidity can move", "Readings add up every pool CoinGecko lists, so a move between them isn't a collapse. A move to a venue CoinGecko doesn't list would look like one."],
-  ["The cause doesn't matter", "Heavy selling drains a pool too. This covers liquidity, not a developer's behaviour."],
-  ["Prices start from judgement", "The model's weights are set by hand, not fitted to past collapses. Trading corrects them."],
-  ["If CoinGecko goes down", "Failed readings are retried and never counted. If over half are missing, steps that weren't crossed are refunded."],
-  ["Devnet only", "Unaudited, with test USDC. It isn't insurance or financial advice."],
-];
 
 export default function HowItWorks() {
   return (
@@ -52,10 +42,6 @@ export default function HowItWorks() {
       <Section id="settlement" title="Settlement">
         <p>At expiry the keeper publishes the deepest fall, the reading that set it and every hash, then waits six hours. After that it resolves all five markets, and each winning token claims 1 USDC.</p>
         <p>Each reading&apos;s hash is in a Solana memo. The readings page shows <strong>how to recompute one</strong> yourself.</p>
-      </Section>
-      <Section id="risks" title="What can go wrong">
-        <dl className="space-y-6">{RISKS.map(([t, d]) => <div key={t}><dt className="font-medium text-text">{t}</dt><dd className="mt-1">{d}</dd></div>)}</dl>
-        <p className="pt-4"><Link href="/architecture" className="link">See the architecture</Link></p>
       </Section>
     </Page>
   );

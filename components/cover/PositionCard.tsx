@@ -57,7 +57,7 @@ export function PositionCard({ p, onPaid }: { p: Position; onPaid: (r: Receipt) 
     <article className="card p-5 sm:p-7">
       <div className="flex flex-wrap items-center gap-4">
         <TokenIcon src={e.imageUrl} symbol={e.symbol} />
-        <div><h2 className="text-lg font-medium">{e.symbol}{e.demo ? <span className="ml-2 rounded-md bg-warn px-2 py-0.5 text-xs font-semibold text-char">Demo replay</span> : null}</h2><p className="text-sm text-dim">{status}</p></div>
+        <div><h2 className="text-lg font-medium">{e.symbol}{e.demo ? <span className="ml-2 rounded-full border border-edge px-2 py-0.5 text-xs font-normal text-dim">Replay</span> : null}</h2><p className="text-sm text-dim">{status}</p></div>
         <dl className="ml-auto flex gap-8 text-right">
           {p.coverUsd > 0 ? <div><dt className="text-sm text-faint">Cover held</dt><dd className="figure text-xl">{usd(p.coverUsd)}</dd></div> : null}
           {p.soldUsd > 0 ? <div><dt className="text-sm text-faint">Cover sold</dt><dd className="figure text-xl">{usd(p.soldUsd)}</dd></div> : null}

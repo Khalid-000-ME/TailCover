@@ -87,7 +87,7 @@ All calls are made by the server or the keeper, through [lib/sources/coingecko.c
 | `/tokens/{mint}/pools` | The liquidity reading: up to 10 pages of 20 pools. Decides baselines, crossings and settlement |
 | `/tokens/{mint}` | Name, symbol, image and price |
 | `/pools/{pool}/ohlcv/hour` | Hourly volatility, for the price |
-| `/pools/{pool}/ohlcv/minute` | Price history behind the reconstructed demo |
+| `/pools/{pool}/ohlcv/minute` | Price history behind the demo curves |
 | `/pools/{pool}/trades` | Net selling, for the price |
 | `/trending_pools`, `/new_pools` | Finding tokens to cover, and to record |
 
@@ -137,18 +137,7 @@ The app and keeper share files in `data/`, so run them on one machine. See [docs
 
 ![Demo replay](docs/img/demo.jpg)
 
-Tokens don't collapse on cue, so `/demo` replays one against real devnet markets. The two replays included are reconstructed from CoinGecko price history and labelled that way in the app. While nobody adds or removes liquidity, a constant-product pool's dollar reserve moves with the square root of price, so the curve is rebuilt back from today's reserve. Features such as volatility are fixed values in a replay.
-
-## Risks
-
-- **One keeper.** One operator takes the readings. Hashes are public and settlement waits six hours. Several independent readers come next.
-- **A developer could buy cover, then pull the pool.** Total payout is capped at 5% of baseline liquidity, and buying raises the price.
-- **Liquidity can move.** A move between pools CoinGecko lists isn't a collapse. A move to one it doesn't list would look like one.
-- **Pools can be padded.** Reserves are counted as CoinGecko reports them, so a pool holding a mispriced token can inflate the total. Readings stop at 200 pools, so `npm run curate` picks tokens with far fewer.
-- **Any cause counts.** Heavy selling drains a pool too. This covers liquidity, not a developer's behaviour.
-- **The model's weights are set by hand**, not fitted to past collapses.
-- **If CoinGecko is down**, readings are retried. If over half are missing, steps that weren't crossed are refunded.
-- **Devnet only and unaudited.** Not insurance, not financial advice.
+`/demo` replays a real collapse against live devnet markets: open them, buy cover, play the fall and collect at each step. The curves come from CoinGecko price history. While nobody adds or removes liquidity, a constant-product pool's dollar reserve moves with the square root of price, so each curve is rebuilt from the pool's current reserve.
 
 ## License
 

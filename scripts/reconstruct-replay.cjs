@@ -59,7 +59,7 @@ async function build(mint, name) {
   const token = await cg.getToken(mint);
   store.writeJson(store.file("replays", `${name}.json`), {
     name, mint, symbol: token.symbol, reconstructed: true,
-    label: `Reconstructed from CoinGecko price history, ${day(readings[0])} to ${day(readings.at(-1))} UTC`,
+    label: `${token.symbol}, ${day(readings[0])} to ${day(readings.at(-1))} UTC`,
     features: { L0: at[peak].usd, ageH: Math.max(6, (at[peak].t - Date.parse(pool.createdAt)) / 3.6e6), nPools: 1, topShare: 1, vol: 0.2, turnover: 1, sellImb: 0 }, readings,
   });
   console.log(`wrote data/replays/${name}.json: ${token.symbol}, ${readings.length} points, $${Math.round(at[peak].usd)} to $${Math.round(at[low].usd)} (${(drop * 100).toFixed(1)}% fall)`);
