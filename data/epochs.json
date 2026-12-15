@@ -306,7 +306,7 @@
         "createTx": "XH7mCgjUszVZFcJfBWr76WGhQnDESG9p4foJZQo2GHt6k3zohEP9AfbJXwm1mQMRP9V9tM1ak58cD8hnMxdn6hc"
       }
     ],
-    "maxDrawdown": 0.038045234962519964,
+    "maxDrawdown": 0.08539647016299538,
     "status": "open"
   },
   {
@@ -514,7 +514,7 @@
         "createTx": "3exok2gkZ9T23TRDAr3XqAJmoUqwz7bh5FJYBTn4MdESiWjaBoZLGYy2uLLwKztxAG3yxguExShztNqeo8VaBrQC"
       }
     ],
-    "maxDrawdown": 0.0006065186996662424,
+    "maxDrawdown": 0.1125208947464062,
     "status": "open"
   },
   {
@@ -642,7 +642,7 @@
         "createTx": "2zY3MFnGaMiGKTrtttLFWswgbMRp66L3bNtEh95ko4L9TVfnFGkYdiyLSj6b9BpUJG2GnJHGaL5Rby4XczGddUnF"
       }
     ],
-    "maxDrawdown": 0,
+    "maxDrawdown": 0.06949955194902176,
     "status": "open"
   },
   {
@@ -706,7 +706,7 @@
         "createTx": "5GETLyMeuX49Mnkvt6t2UAjXCETRf2Mz1Y3cmyekB4ETNRm9q1Qrz9XKo5YafUxtEDTRSrfk22W9GiRXVa4rDutM"
       }
     ],
-    "maxDrawdown": 0,
+    "maxDrawdown": 0.015535358199603217,
     "status": "open"
   },
   {
@@ -770,7 +770,7 @@
         "createTx": "5SQSAu1rBiWFu24hPLHXBnSSQwEgvg1Mkqdh9TvhqaVyi7tMg3kFfZjwfgck5zCFtEJnP9m2bCYXouynUxtutBrt"
       }
     ],
-    "maxDrawdown": 0.00045729492128971944,
+    "maxDrawdown": 0.020078923283463283,
     "status": "open"
   },
   {
@@ -834,7 +834,7 @@
         "createTx": "38huFcNhMhuHNAsMe65eLUGYGWGEvzrLBB54b8a6VVaahQ7grC4C8eBmxVoGSNy3mQP91GwsY6jwCVAbGh8VhkYU"
       }
     ],
-    "maxDrawdown": 0.0023201690444362676,
+    "maxDrawdown": 0.07065212834832345,
     "status": "open"
   }
 ]
