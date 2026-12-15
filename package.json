@@ -11,6 +11,7 @@
     "test": "vitest run",
     "reading": "node scripts/reading.cjs",
     "curate": "node scripts/curate.cjs",
+    "catalog": "node keeper/index.cjs --job refreshCatalog",
     "setup:collateral": "node scripts/setup-collateral.cjs",
     "record": "node scripts/record-replay.cjs",
     "replay:build": "node scripts/build-replay.cjs",

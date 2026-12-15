@@ -16,6 +16,7 @@ const SCHEDULE = [
   ["takeReadings", at(5)],
   ["rebalance", at(20)],
   ["settleEpochs", at(40)],
+  ["refreshCatalog", (d) => d.getUTCMinutes() === 50 && d.getUTCHours() % 6 === 0],
   ["health", (d) => d.getUTCMinutes() % 5 === 0],
 ];
 
@@ -47,6 +48,9 @@ async function main() {
   await run("openEpochs");
   await run("settleEpochs");
   await run("health");
+  /* A fresh catalog on start if the last one is over six hours old. */
+  const built = require("../lib/catalog.cjs").loadCatalog().builtAt;
+  if (!built || Date.now() - Date.parse(built) > 6 * 3.6e6) run("refreshCatalog");
   let last = "";
   setInterval(() => {
     const now = new Date();

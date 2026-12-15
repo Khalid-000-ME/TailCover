@@ -12,6 +12,7 @@ const { sha256Hex } = require("../lib/canonical.cjs");
 const { fairNow } = require("../lib/quote.cjs");
 const { swapTransaction, claimTransaction } = require("../lib/buy.cjs");
 const { refundSteps } = require("./refund.cjs");
+const { buildCatalog } = require("../lib/catalog.cjs");
 
 const log = (...a) => console.log(new Date().toISOString(), ...a);
 const RETRY_MS = 5 * 60_000;
@@ -201,4 +202,7 @@ async function health() {
   });
 }
 
-module.exports = { openEpochs, takeReadings, earlyPayouts, demoTick, rebalance, settleEpochs, health, settlementFile, log };
+/** The wider token list the site shows, with the model's price for each. */
+const refreshCatalog = () => buildCatalog({ log });
+
+module.exports = { refreshCatalog, openEpochs, takeReadings, earlyPayouts, demoTick, rebalance, settleEpochs, health, settlementFile, log };
